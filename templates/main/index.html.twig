@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MainController{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+
+        <div class='wunderbaum dark' data-controller="tree">
+
+        </div>
+    </div>
+
+    {{ include('partials/_delete_modal.html.twig') }}
+{% endblock %}

@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Accueil</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Deck
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Run</a></li>
+                        <li><a class="dropdown-item" href="#">Rename</a></li>
+                        <li>
+                            <button
+                                type="button"
+                                class="dropdown-item text-danger btn-delete-trigger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteConfirmModal"
+                                data-url-template="{{ path('app_tree_node_remove', {'id_deck': 0}) }}"
+                                data-url="{{ path('app_tree_node_remove', {'id_deck': 0}) }}"
+                                data-token="{{ csrf_token('delete') }}"
+                            >
+                                Delete
+                            </button>
+                        </li>   
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

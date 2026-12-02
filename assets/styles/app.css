@@ -1,3 +1,23 @@
 body {
-    background-color: skyblue;
+    background-color: #0b0f19;
+    color: #f1f5f9;
 }
+
+div.wunderbaum.dark {
+    --wb-node-text-color: #d4d4d4;
+    --wb-background-color: #0b0f19;
+    --wb-bg-highlight-color: white;
+    --wb-focus-border-color: #3794ff;
+}
+
+/* div.wunderbaum.dark {
+    --wb-node-text-color: #d4d4d4;
+    --wb-border-color: #d4d4d4;
+    --wb-background-color: #0b0f19;
+    --wb-alternate-row-color: #252526;
+    --wb-header-color: #333333;
+    --wb-bg-highlight-color: #3794ff;
+    --wb-focus-border-color: #3794ff;
+    --wb-error-color: #f48771;
+    --wb-grid-color: #3c3c3c;
+} */
