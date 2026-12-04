@@ -1,31 +1,84 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+<nav data-controller="nav" data-token="{{ csrf_token('delete') }}" class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/">Accueil</a>
+        <a class="navbar-brand" href="/">Home</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav">
+
+                <!-- menu Deck -->
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a
+                        class="nav-link dropdown-toggle disabled"
+                        {# Top Deck dropdown menu #}
+                        data-nav-target="dropdownDeck"
+                        data-id-deck='0'
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
                         Deck
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Run</a></li>
-                        <li><a class="dropdown-item" href="#">Rename</a></li>
+                        <li><a
+                                class="dropdown-item"
+                                {# Run dropdown menu item #}
+                                data-nav-target="runDeck"
+                                href="#"
+                            >Run</a></li>
+                        <li><button
+                                type="button"
+                                class="dropdown-item"
+                                {# Rename dropdown menu item #}
+                                data-nav-target="renameDeck"
+                                data-bs-toggle="modal"
+                                data-bs-target="#renameModal"
+                                href="#"
+                            >Rename</button>
+                        </li>
                         <li>
                             <button
                                 type="button"
                                 class="dropdown-item text-danger btn-delete-trigger"
+                                {# Delete dropdown menu item #}
+                                data-nav-target="deleteDeck"
                                 data-bs-toggle="modal"
-                                data-bs-target="#deleteConfirmModal"
-                                data-url-template="{{ path('app_tree_node_remove', {'id_deck': 0}) }}"
-                                data-url="{{ path('app_tree_node_remove', {'id_deck': 0}) }}"
-                                data-token="{{ csrf_token('delete') }}"
                             >
                                 Delete
                             </button>
                         </li>   
+                    </ul>
+                </li>
+
+                <!-- menu Card -->
+                <li class="nav-item dropdown">
+                    <a
+                        class="nav-link dropdown-toggle disabled"
+                        {# Top Card dropdown menu #}
+                        data-nav-target="dropdownCard"
+                        data-id-card='0'
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        Card
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a
+                                class="dropdown-item"
+                                {# Edit dropdown menu item #}
+                                data-nav-target="editCard"
+                                href="#"
+                            >Edit</a></li>
+                        <li><a
+                                class="dropdown-item"
+                                {# List dropdown menu item #}
+                                data-nav-target="listCard"
+                                href="#"
+                            >List</a></li>
                     </ul>
                 </li>
             </ul>

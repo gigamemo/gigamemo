@@ -9,19 +9,9 @@ export default class extends Controller {
 
     async connect() {
 
-        // Lesson the "tree:reload" event and trigger reloadHandler
-        this.reloadHandler = this.reload.bind(this);
-
-        document.addEventListener(
-            'tree:reload',
-            this.reloadHandler
-        );
-
         // Lesson the "tree:remove" event and trigger removeHandler
         this.removeHandler = this.remove.bind(this);
-
         document.addEventListener('tree:remove', this.removeHandler);
-
 
         try {
 
@@ -41,32 +31,24 @@ export default class extends Controller {
                 init: (event) => {
                     console.log('Init');
                     event.tree.setFocus();
-                    document.querySelector('li.dropdown a').classList.add('disabled');
                 },
                 activate: (event) => {
                     console.log(event.node.key);
                 },
                 selectMode: "single",
                 select: function (e) {
-                    console.log(e.node.key);
-                    console.log(e.flag);
 
                     if (e.flag == true) {
-                        console.log('Mettre le menu Sensitive');
-                        // Set the menu sensitive
-                        document.querySelector('li.dropdown a').classList.remove('disabled');
-                        // The Delete menu button.
-                        const menuDeleteBtn = document.querySelector('.btn-delete-trigger');
-                        console.log(menuDeleteBtn);
-                        console.log(menuDeleteBtn.dataset.urlTemplate);
-                        // Set the e.node in the Url
-                        menuDeleteBtn.dataset.url = menuDeleteBtn.dataset.urlTemplate.replace(/\/0(\/?)$/, `/${encodeURIComponent(e.node.key)}$1`)
-                        console.log(menuDeleteBtn.dataset.url);
-                        this.last = e.node;
+
+                        // Send to nav_controller => Set the deck menu sensitive
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'enable' } }));
+
+                        // Send to nav_controller => Set the deck key
+                        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: e.node.key } }));
+
                     } else {
-                        // Set the menu insensitive
-                        console.log('Mettre le menu Insensitive');
-                        document.querySelector('li.dropdown a').classList.add('disabled');
+                        // Send to nav_controller => Set the deck menu insensitive
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'disable' } }));
                     }
                 },
             });
@@ -77,16 +59,10 @@ export default class extends Controller {
 
     }
 
-    async reload() {
-        console.log("Reload the tree");
-        const response = await fetch('/tree/data');
-        const data = await response.json();
-
-        await this.tree.load(data);
-    }
-
+    /* Process tree:remove event */
     remove(event) {
-        console.log("Remove node => " + event.detail.key);
+
+        console.log("tree_controller => receive tree:remove event => " + event.detail.key);
 
         const node = this.tree.findKey(event.detail.key);
 
