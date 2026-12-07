@@ -17,6 +17,7 @@ class Deck
     private ?int $id = null;
 
     #[Assert\Length(max: 70, maxMessage: 'This value cannot be longer than 70 characters.')]
+    #[Assert\NotBlank(message: 'This field can\'t be empty')]
     #[ORM\Column(length: 70)]
     private ?string $name = null;
 

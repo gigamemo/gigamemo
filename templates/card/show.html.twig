@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Card{% endblock %}
+
+{% block body %}
+    <h1>Card</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ card.id }}</td>
+            </tr>
+            <tr>
+                <th>CountLearning</th>
+                <td>{{ card.countLearning }}</td>
+            </tr>
+            <tr>
+                <th>CountReduce</th>
+                <td>{{ card.countReduce }}</td>
+            </tr>
+            <tr>
+                <th>CountMaintain</th>
+                <td>{{ card.countMaintain }}</td>
+            </tr>
+            <tr>
+                <th>CountExtend</th>
+                <td>{{ card.countExtend }}</td>
+            </tr>
+            <tr>
+                <th>EasyFactor</th>
+                <td>{{ card.easyFactor }}</td>
+            </tr>
+            <tr>
+                <th>Interval</th>
+                <td>{{ card.interval }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ card.createdAt ? card.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ card.updatedAt ? card.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>NextDisplayDate</th>
+                <td>{{ card.nextDisplayDate ? card.nextDisplayDate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Position</th>
+                <td>{{ card.position }}</td>
+            </tr>
+            <tr>
+                <th>Question</th>
+                <td>{{ card.question }}</td>
+            </tr>
+            <tr>
+                <th>Answer</th>
+                <td>{{ card.answer }}</td>
+            </tr>
+            <tr>
+                <th>AnswerTemplate</th>
+                <td>{{ card.answerTemplate }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_card_index') }}">back to list</a>
+
+    <a href="{{ path('app_card_edit', {'id': card.id}) }}">edit</a>
+
+    {{ include('card/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Card index{% endblock %}
+
+{% block body %}
+    <h1>Card index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>CountLearning</th>
+                <th>CountReduce</th>
+                <th>CountMaintain</th>
+                <th>CountExtend</th>
+                <th>EasyFactor</th>
+                <th>Interval</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>NextDisplayDate</th>
+                <th>Position</th>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>AnswerTemplate</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for card in cards %}
+            <tr>
+                <td>{{ card.id }}</td>
+                <td>{{ card.countLearning }}</td>
+                <td>{{ card.countReduce }}</td>
+                <td>{{ card.countMaintain }}</td>
+                <td>{{ card.countExtend }}</td>
+                <td>{{ card.easyFactor }}</td>
+                <td>{{ card.interval }}</td>
+                <td>{{ card.createdAt ? card.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ card.updatedAt ? card.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ card.nextDisplayDate ? card.nextDisplayDate|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ card.position }}</td>
+                <td>{{ card.question }}</td>
+                <td>{{ card.answer }}</td>
+                <td>{{ card.answerTemplate }}</td>
+                <td>
+                    <a href="{{ path('app_card_show', {'id': card.id}) }}">show</a>
+                    <a href="{{ path('app_card_edit', {'id': card.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="15">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_card_new') }}">Create new</a>
+{% endblock %}

@@ -13,6 +13,10 @@ export default class extends Controller {
         this.removeHandler = this.remove.bind(this);
         document.addEventListener('tree:remove', this.removeHandler);
 
+        // Lesson the "tree:rename" event and trigger renameHandler
+        this.renameHandler = this.rename.bind(this);
+        document.addEventListener('tree:rename', this.renameHandler);
+
         try {
 
             const response = await fetch('/tree/data');
@@ -22,7 +26,7 @@ export default class extends Controller {
             }
 
             const data = await response.json();
-            // console.log(data);
+            console.log(data);
 
             this.tree = new Wunderbaum({
                 element: this.element,
@@ -69,6 +73,22 @@ export default class extends Controller {
         if (node) {
             node.remove();
         }
+    }
+
+
+    rename(event) {
+
+        const key = event.detail.key;
+        const name = event.detail.name;
+
+        console.log("tree_controller => receive tree:rename event => key " + key + " :: name => " + name);
+
+        const node = this.tree.findKey(String(key));
+        if (node) {
+            node.setTitle(name);
+        }
+
+
     }
 
 

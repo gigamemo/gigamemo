@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Deck index{% endblock %}
+
+{% block body %}
+    <turbo-frame id="deck_rename_frame">
+
+        <h1>Deck index</h1>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>CreatedAt</th>
+                    <th>UpdatedAt</th>
+                    <th>Position</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for deck in decks %}
+                    <tr>
+                        <td>{{ deck.id }}</td>
+                        <td>{{ deck.name }}</td>
+                        <td>{{ deck.createdAt ? deck.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                        <td>{{ deck.updatedAt ? deck.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                        <td>{{ deck.position }}</td>
+                        <td>
+                            <a href="{{ path('app_deck_show', {'id': deck.id}) }}">show</a>
+                            <a href="{{ path('app_deck_edit', {'id': deck.id}) }}">edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </turbo-frame>
+
+    <a href="{{ path('app_deck_new') }}">Create new</a>
+{% endblock %}

@@ -22,21 +22,25 @@
                         Deck
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a
+                        <li>
+                            <a
                                 class="dropdown-item"
                                 {# Run dropdown menu item #}
                                 data-nav-target="runDeck"
                                 href="#"
-                            >Run</a></li>
-                        <li><button
+                            >Run</a>
+                        </li>
+                        <li>
+                            <button
                                 type="button"
                                 class="dropdown-item"
-                                {# Rename dropdown menu item #}
                                 data-nav-target="renameDeck"
+                                data-turbo-frame="deck_rename_frame"
                                 data-bs-toggle="modal"
                                 data-bs-target="#renameModal"
-                                href="#"
-                            >Rename</button>
+                            >
+                                Rename
+                            </button>
                         </li>
                         <li>
                             <button
