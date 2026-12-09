@@ -1,4 +1,4 @@
-<nav data-controller="nav" data-token="{{ csrf_token('delete') }}" class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+<nav data-controller="the-nav" class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">Home</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
@@ -12,7 +12,7 @@
                     <a
                         class="nav-link dropdown-toggle disabled"
                         {# Top Deck dropdown menu #}
-                        data-nav-target="dropdownDeck"
+                        data-the-nav-target="dropdownDeck"
                         data-id-deck='0'
                         href="#"
                         role="button"
@@ -26,18 +26,27 @@
                             <a
                                 class="dropdown-item"
                                 {# Run dropdown menu item #}
-                                data-nav-target="runDeck"
+                                data-the-nav-target="runDeck"
                                 href="#"
+                                data-action="click->nav#run"
                             >Run</a>
                         </li>
                         <li>
                             <button
                                 type="button"
                                 class="dropdown-item"
-                                data-nav-target="renameDeck"
-                                data-turbo-frame="deck_rename_frame"
-                                data-bs-toggle="modal"
-                                data-bs-target="#renameModal"
+                                {# Add dropdown menu item #}
+                                data-the-nav-target="addDeck"
+                                data-action="click->the-nav#clickButtonAdd"
+                            >Add</button>
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                class="dropdown-item"
+                                {# Rename dropdown menu item #}
+                                data-the-nav-target="renameDeck"
+                                data-action="click->the-nav#clickButtonRename"
                             >
                                 Rename
                             </button>
@@ -45,10 +54,10 @@
                         <li>
                             <button
                                 type="button"
-                                class="dropdown-item text-danger btn-delete-trigger"
+                                class="dropdown-item text-danger"
                                 {# Delete dropdown menu item #}
-                                data-nav-target="deleteDeck"
-                                data-bs-toggle="modal"
+                                data-the-nav-target="deleteDeck"
+                                data-action="click->the-nav#clickButtonDelete"
                             >
                                 Delete
                             </button>
@@ -61,7 +70,7 @@
                     <a
                         class="nav-link dropdown-toggle disabled"
                         {# Top Card dropdown menu #}
-                        data-nav-target="dropdownCard"
+                        data-the-nav-target="dropdownCard"
                         data-id-card='0'
                         href="#"
                         role="button"
@@ -74,13 +83,13 @@
                         <li><a
                                 class="dropdown-item"
                                 {# Edit dropdown menu item #}
-                                data-nav-target="editCard"
+                                data-the-nav-target="editCard"
                                 href="#"
                             >Edit</a></li>
                         <li><a
                                 class="dropdown-item"
                                 {# List dropdown menu item #}
-                                data-nav-target="listCard"
+                                data-the-nav-target="listCard"
                                 href="#"
                             >List</a></li>
                     </ul>

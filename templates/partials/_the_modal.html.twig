@@ -1,0 +1,15 @@
+<div data-controller="the-modal" class="modal fade" id="theModal" tabindex="-1" aria-labelledby="theModalLabel" aria-hidden="true" data-action="turbo:frame-load->the-modal#close" data-bs-theme="dark">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="theModalLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer" data-action="click->the-modal#cancel"></button>
+            </div>
+            <div class="modal-body">
+                <turbo-frame id="the_frame" data-the-modal-target="turbo">
+
+                </turbo-frame>
+            </div>
+        </div>
+    </div>
+</div>

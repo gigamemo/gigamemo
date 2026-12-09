@@ -1,0 +1,141 @@
+import { Controller } from '@hotwired/stimulus';
+import { Wunderbaum } from 'wunderbaum';
+
+/*
+ * This is the tree controller which manage the tree !
+
+ */
+export default class extends Controller {
+
+    async connect() {
+
+        // Lesson the "tree:delete" event and trigger treeDelete
+        this.deleteHandler = this.treeDelete.bind(this);
+        document.addEventListener('tree:delete', this.deleteHandler);
+
+        // Lesson the "tree:rename" event and trigger treeRename
+        this.renameHandler = this.treeRename.bind(this);
+        document.addEventListener('tree:rename', this.renameHandler);
+
+        // Lesson the "tree:add" event and trigger treeAdd
+        this.addHandler = this.treeAdd.bind(this);
+        document.addEventListener('tree:add', this.addHandler);
+
+        try {
+
+            const response = await fetch('/tree/data');
+
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            console.log(data);
+
+            if (data.length === 0) {
+                this.element.innerHTML = '<p class="text-center">Pas de données</p>';
+                return;
+            }
+
+            this.tree = new Wunderbaum({
+                element: this.element,
+                checkbox: true,
+                source: data,
+                init: (event) => {
+                    console.log('the_tree_controller.js Init');
+                    event.tree.setFocus();
+                },
+                activate: (event) => {
+                    console.log('the_tree_controller.js ', event.node.key);
+                },
+                selectMode: "single",
+                select: function (e) {
+
+                    if (e.flag == true) {
+
+                        // Send to nav_controller => Set the deck menu sensitive
+                        console.log('the_tree_controller.js send dropdown event');
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'enable' } }));
+
+                        // Send to nav_controller => Set the deck key
+                        console.log('the_tree_controller.js send wunderkey event');
+                        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: e.node.key } }));
+
+                    } else {
+                        // Send to nav_controller => Set the deck menu insensitive
+                        console.log('the_tree_controller.js send dropdown event');
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'disable' } }));
+                    }
+                },
+            });
+
+        } catch (error) {
+            console.error("the_tree_controller.js => Impossible de charger l'arbre :", error);
+        }
+
+    }
+
+    /* Process tree:delete event */
+    treeDelete(event) {
+
+        console.log("the_tree_controller.js => receive tree:delete event => " + event.detail.key);
+
+        const node = this.tree.findKey(event.detail.key);
+
+        if (node) {
+            node.remove();
+        }
+    }
+
+
+    /* Process tree:rename event */
+    treeRename(event) {
+
+        const key = event.detail.key;
+        const name = event.detail.name;
+
+        console.log("the_tree_controller.js => receive tree:rename event => key " + key + " :: name => " + name);
+
+        const node = this.tree.findKey(String(key));
+        if (node) {
+            node.setTitle(name);
+        }
+
+
+    }
+
+    /* Process tree:add event */
+    treeAdd(event) {
+
+        const key = event.detail.key;
+        const name = event.detail.name;
+        const parentKey = event.detail.parent;
+
+        console.log("the_tree_controller.js => receive tree:add event parent => " + parentKey + " => key " + key + " name => " + name);
+
+
+        // Looking for parent Node or root
+        const parentNode = parentKey ? this.tree.findKey(parentKey) : this.tree.root;
+
+        if (!parentNode) {
+            console.warn(`parent is not found : ${parentKey}`);
+            return;
+        }
+
+        const newNode = parentNode.addChildren({
+            key: key,
+            title: name,
+            expanded: true,
+        });
+
+        // Open the parent node
+        if (parentNode !== this.tree.root) {
+            parentNode.setExpanded(true);
+        }
+        // Select the new Node.
+        newNode.setActive(true);
+
+    }
+
+}

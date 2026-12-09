@@ -7,6 +7,7 @@ export default class extends Controller {
     static targets = [
         /* Top */ 'dropdownDeck',
         'runDeck',
+        'addDeck',
         'renameDeck',
         'deleteDeck',
         /* Top */ 'dropdownCard',
@@ -26,10 +27,36 @@ export default class extends Controller {
 
     }
 
+    clickButtonAdd() {
+
+        const key = this.dropdownDeckTarget.dataset.idDeck;
+        console.log('the_nav_controller.js send nav:load:add => key ', key);
+        document.dispatchEvent(new CustomEvent('nav:load:add', { detail: { key: key } }));
+
+    }
+
+
+    clickButtonRename() {
+
+        const key = this.dropdownDeckTarget.dataset.idDeck;
+        console.log('the_nav_controller.js send nav:load:rename => key ', key);
+        document.dispatchEvent(new CustomEvent('nav:load:rename', { detail: { key: key } }));
+
+    }
+
+    clickButtonDelete() {
+
+        const key = this.dropdownDeckTarget.dataset.idDeck;
+        console.log('the_nav_controller.js send nav:load:delete => key ', key);
+        document.dispatchEvent(new CustomEvent('nav:load:delete', { detail: { key: key } }));
+
+    }
+
+
     /* Process dropdown event */
     dropdown(event) {
 
-        console.log('nav_controller => receive event dropdown => ', event.detail.menu, ' :: Btn => ', event.detail.btn, ' :: Status => ', event.detail.status);
+        console.log('the_nav_controller.js => receive event dropdown => ', event.detail.menu, ' :: Btn => ', event.detail.btn, ' :: Status => ', event.detail.status);
 
         const menu = event.detail.menu;
         const btn = event.detail.btn;
@@ -43,6 +70,10 @@ export default class extends Controller {
             if (btn === 'run') {
                 if (status === 'enable') this.runDeckTarget.classList.remove('disabled');
                 if (status === 'disable') this.runDeckTarget.classList.add('disabled');
+            }
+            if (btn === 'add') {
+                if (status === 'enable') this.addDeckTarget.classList.remove('disabled');
+                if (status === 'disable') this.addDeckTarget.classList.add('disabled');
             }
             if (btn === 'rename') {
                 if (status === 'enable') this.renameDeckTarget.classList.remove('disabled');
@@ -73,7 +104,7 @@ export default class extends Controller {
     /* Process wenderkey event */
     wunderkey(event) {
         const key = event.detail.key;
-        console.log('nav_controller => receive event wunderkey => ', key);
+        console.log('the_nav_controller.js => receive event wunderkey => ', key);
         this.dropdownDeckTarget.dataset.idDeck = key;
     }
 

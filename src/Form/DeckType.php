@@ -5,6 +5,8 @@ namespace App\Form;
 use App\Entity\Deck;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,15 +17,17 @@ class DeckType extends AbstractType
         $builder
             ->add('name', null, [
                 'empty_data' => '',
-            ])
-            // ->add('position')
-            // ->add('deckParent', EntityType::class, [
-            //     'class' => Deck::class,
-            //     'choice_label' => 'name',
-            //     'placeholder' => 'Aucun deck parent',
-            //     'required' => false,
-            // ])
-        ;
+            ]);
+
+        if ($options['parent']) {
+
+            $builder->add('deckParent', EntityType::class, [
+                'class' => Deck::class,
+                'choice_label' => 'name',
+                'placeholder' => 'Aucun deck parent',
+                'required' => false,
+            ]);
+        };
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -33,6 +37,9 @@ class DeckType extends AbstractType
             'attr' => [
                 'novalidate' => 'novalidate',
             ],
+            'parent' => false,
         ]);
+
+        $resolver->setAllowedTypes('parent', 'bool');
     }
 }

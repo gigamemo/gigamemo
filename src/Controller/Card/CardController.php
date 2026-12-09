@@ -68,7 +68,7 @@ final class CardController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_card_delete', methods: ['POST'])]
+    #[Route('/{id}/delete', name: 'app_card_delete', methods: ['POST'])]
     public function delete(Request $request, Card $card, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete' . $card->getId(), $request->getPayload()->getString('_token'))) {

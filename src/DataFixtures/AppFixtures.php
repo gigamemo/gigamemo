@@ -15,11 +15,11 @@ class AppFixtures extends Fixture
 
         // 1 First root deck + one branch
         $symfonyDeck = (new Deck())
-            ->setName('Symfony & Architecture')
+            ->setName('Symfony')
             ->setPosition(0);
 
         $stimulusDeck = (new Deck())
-            ->setName('Stimulus & Gestionnaire d\'arbre')
+            ->setName('Stimulus')
             ->setPosition(0);
         $symfonyDeck->addDeckChild($stimulusDeck);
 

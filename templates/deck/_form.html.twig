@@ -1,7 +1,0 @@
-{{ form_start(form, {
-    action: path('app_deck_edit', { id: deck.id }),
-    attr: { 'data-turbo-frame': 'deck_rename_frame' }
-}) }}
-{{ form_widget(form) }}
-<button class="btn btn-primary">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
