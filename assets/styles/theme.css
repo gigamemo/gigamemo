@@ -1,0 +1,102 @@
+:root {
+   /* ==========================================================================
+       1. PRIMARY PALETTE (Your application's visual identity)
+       These variables define signature colors. Changing them here updates the
+       entire application immediately without doing a project-wide
+       "Find and Replace".
+       ========================================================================== */
+   --primary: #4f46e5;
+   /* Indigo: Primary color (action buttons, key links, focus states) */
+   --primary-hover: #4338ca;
+   /* Dark indigo: Used on hover (:hover) for primary elements */
+   --secondary: #0f172a;
+   /* Slate 900: Dark secondary color, well suited for headers or accent areas */
+   --accent: #06b6d4;
+   /* Cyan: Bright accent touch to draw attention to specific elements */
+
+   /* ==========================================================================
+       2. FEEDBACK COLORS (Semantics and alerts)
+       Utility colors for Symfony flash messages, status badges, or form
+       validation/errors. They remain independent of the theme.
+       ========================================================================== */
+   --success: #10b981;
+   /* Green: Successful operations, validations, active statuses */
+   --danger: #ef4444;
+   /* Red: Form errors, critical alerts, deletions */
+   --warning: #f59e0b;
+   /* Amber: Warning messages, actions requiring attention */
+   --info: #3b82f6;
+   /* Blue: General information or help messages */
+
+   /* ==========================================================================
+       3. NEUTRALS (Structure and readability)
+       Based on the 'Slate' palette. Avoids pure black (#000000) and harsh
+       white for the general background to give a modern, professional SaaS look.
+       Also makes switching to Dark Mode easy by overriding only these variables.
+       ========================================================================== */
+   --bg-app: #f8fafc;
+   /* Slate 50: Very light gray page background, easy on the eyes */
+   --bg-card: #ffffff;
+   /* Pure white: Background for cards, forms, and tables so they stand out */
+   --text-main: #1e293b;
+   /* Slate 800: Main text color (highly readable, less harsh than pure black) */
+   --text-muted: #64748b;
+   /* Slate 500: Secondary text color, captions, and background metadata */
+   --border-color: #e2e8f0;
+   /* Slate 200: Very light gray for fine borders on tables, cards, and dividers */
+
+   /* ==========================================================================
+       4. AESTHETICS (Border radii, transitions, and shadows)
+       Ensures visual consistency across the entire interface.
+       ========================================================================== */
+   /* Harmonized border radii */
+   --radius-sm: 6px;
+   /* For small elements (badges, small buttons, inputs) */
+   --radius-md: 10px;
+   /* For medium elements (primary buttons, option dialogs) */
+   --radius-lg: 16px;
+   /* For large containers (dashboard cards, forms, tables) */
+
+   /* Global smooth animation */
+   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+   /* Natural acceleration curve on hover (buttons, table rows, links) */
+
+   /* Realistic shadows to add depth */
+   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+   /* Minimal elevation (used by default on cards) */
+
+   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+   /* Medium elevation (ideal when hovering a card or button) */
+
+   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+   /* High elevation (ideal for modals or floating elements) */
+}
+
+/* ==========================================================================
+   AUTOMATIC DARK MODE SUPPORT (Optional)
+   This media query automatically detects whether the user's system
+   (Windows, macOS, Linux, Android, iOS) is set to dark mode.
+
+   If so, it overrides only the "Neutrals" variables defined above. The rest
+   of the CSS (buttons, cards, tables) adapts automatically with no other code
+   changes.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+   :root {
+      --bg-app: #0b0f19;
+      /* --bg-app: #081433; */
+      /* Slate 950: Very deep blue-black for the general background, much softer at night */
+
+      --bg-card: #151f32;
+      /* Slate 900: Dark blue slightly lighter than the background to separate cards and forms */
+
+      --text-main: #f1f5f9;
+      /* Slate 100: Off-white offering strong contrast without glare */
+
+      --text-muted: #94a3b8;
+      /* Slate 400: Medium gray for secondary text and captions, avoiding visual clutter */
+
+      --border-color: #1e293b;
+      /* Slate 800: Subtle dark border to separate elements without harsh white lines */
+   }
+}
