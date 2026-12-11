@@ -18,16 +18,6 @@ class DeckType extends AbstractType
             ->add('name', null, [
                 'empty_data' => '',
             ]);
-
-        if ($options['parent']) {
-
-            $builder->add('deckParent', EntityType::class, [
-                'class' => Deck::class,
-                'choice_label' => 'name',
-                'placeholder' => 'Aucun deck parent',
-                'required' => false,
-            ]);
-        };
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -37,9 +27,6 @@ class DeckType extends AbstractType
             'attr' => [
                 'novalidate' => 'novalidate',
             ],
-            'parent' => false,
         ]);
-
-        $resolver->setAllowedTypes('parent', 'bool');
     }
 }

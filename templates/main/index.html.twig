@@ -3,11 +3,13 @@
 {% block title %}MainController{% endblock %}
 
 {% block body %}
+
     <div class="container mt-4">
 
-        <div class='wunderbaum dark' data-controller="the-tree">
+        <div id='the-tree' class='wunderbaum dark' data-controller="the-tree"></div>
 
-        </div>
+        <div id="the-message">Use the deck menu to add a deck.</div>
+
     </div>
 
     {{ include('partials/_the_modal.html.twig') }}

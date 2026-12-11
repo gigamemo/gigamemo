@@ -10,7 +10,7 @@
                 <!-- menu Deck -->
                 <li class="nav-item dropdown">
                     <a
-                        class="nav-link dropdown-toggle disabled"
+                        class="nav-link dropdown-toggle"
                         {# Top Deck dropdown menu #}
                         data-the-nav-target="dropdownDeck"
                         data-id-deck='0'
@@ -24,7 +24,7 @@
                     <ul class="dropdown-menu">
                         <li>
                             <a
-                                class="dropdown-item"
+                                class="dropdown-item disabled"
                                 {# Run dropdown menu item #}
                                 data-the-nav-target="runDeck"
                                 href="#"
@@ -43,7 +43,7 @@
                         <li>
                             <button
                                 type="button"
-                                class="dropdown-item"
+                                class="dropdown-item disabled"
                                 {# Rename dropdown menu item #}
                                 data-the-nav-target="renameDeck"
                                 data-action="click->the-nav#clickButtonRename"
@@ -54,7 +54,7 @@
                         <li>
                             <button
                                 type="button"
-                                class="dropdown-item text-danger"
+                                class="dropdown-item text-danger disabled"
                                 {# Delete dropdown menu item #}
                                 data-the-nav-target="deleteDeck"
                                 data-action="click->the-nav#clickButtonDelete"

@@ -7,7 +7,6 @@ use App\Form\DeckType;
 use App\Repository\DeckRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,18 +16,29 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DeckController extends AbstractController
 {
 
-    #[Route('/add', name: 'app_deck_add', methods: ['GET', 'POST'])]
-    public function add(Request $request, EntityManagerInterface $entityManager): Response
-    {
+    #[Route('/{idParent<\d+>}/add', name: 'app_deck_add', methods: ['GET', 'POST'])]
+    public function add(
+        int $idParent,
+        Request $request,
+        DeckRepository $deckRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
 
         $deck = new Deck();
-        $form = $this->createForm(DeckType::class, $deck, ['parent' => true]);
+
+        $form = $this->createForm(DeckType::class, $deck);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
 
             if ($form->isValid()) {
+
+                if ($idParent !== 0) {
+                    $deckParent = $deckRepository->find($idParent);
+                    $deck->setDeckParent($deckParent);
+                }
+
                 $entityManager->persist($deck);
                 $entityManager->flush();
 
@@ -40,20 +50,22 @@ final class DeckController extends AbstractController
             return $this->render('deck/add.html.twig', [
                 'deck' => $deck,
                 'form' => $form,
+                'idParent' => $idParent
             ], new Response(null, Response::HTTP_UNPROCESSABLE_ENTITY));
         }
 
         return $this->render('deck/add.html.twig', [
             'deck' => $deck,
             'form' => $form,
+            'idParent' => $idParent
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_deck_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id<\d+>}/edit', name: 'app_deck_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Deck $deck, EntityManagerInterface $entityManager): Response
     {
 
-        $form = $this->createForm(DeckType::class, $deck, ['parent' => false]);
+        $form = $this->createForm(DeckType::class, $deck);
 
         $form->handleRequest($request);
 
@@ -81,7 +93,7 @@ final class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/delete', name: 'app_deck_delete', methods: ['GET', 'POST'])]
+    #[Route('/{id<\d+>}/delete', name: 'app_deck_delete', methods: ['GET', 'POST'])]
     public function delete(Request $request, Deck $deck, EntityManagerInterface $entityManager): Response
     {
 

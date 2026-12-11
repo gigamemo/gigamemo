@@ -33,11 +33,6 @@ export default class extends Controller {
 
             console.log(data);
 
-            if (data.length === 0) {
-                this.element.innerHTML = '<p class="text-center">Pas de données</p>';
-                return;
-            }
-
             this.tree = new Wunderbaum({
                 element: this.element,
                 checkbox: true,
@@ -56,16 +51,22 @@ export default class extends Controller {
 
                         // Send to nav_controller => Set the deck menu sensitive
                         console.log('the_tree_controller.js send dropdown event');
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'enable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'enable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'enable' } }));
 
                         // Send to nav_controller => Set the deck key
                         console.log('the_tree_controller.js send wunderkey event');
                         document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: e.node.key } }));
 
                     } else {
+
                         // Send to nav_controller => Set the deck menu insensitive
-                        console.log('the_tree_controller.js send dropdown event');
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'all', status: 'disable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'disable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'disable' } }));
+
+                        console.log('the_tree_controller.js send wunderkey event');
+                        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: 0 } }));
+
                     }
                 },
             });
@@ -74,6 +75,7 @@ export default class extends Controller {
             console.error("the_tree_controller.js => Impossible de charger l'arbre :", error);
         }
 
+        this.manageMessage();
     }
 
     /* Process tree:delete event */
@@ -86,6 +88,16 @@ export default class extends Controller {
         if (node) {
             node.remove();
         }
+
+        // Send to nav_controller => Set the deck menu insensitive
+        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'disable' } }));
+        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'disable' } }));
+
+        console.log('the_tree_controller.js send wunderkey event');
+        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: 0 } }));
+
+        this.manageMessage();
+
     }
 
 
@@ -114,14 +126,11 @@ export default class extends Controller {
 
         console.log("the_tree_controller.js => receive tree:add event parent => " + parentKey + " => key " + key + " name => " + name);
 
+        console.log(parentKey);
+        console.log(typeof parentKey);
 
         // Looking for parent Node or root
-        const parentNode = parentKey ? this.tree.findKey(parentKey) : this.tree.root;
-
-        if (!parentNode) {
-            console.warn(`parent is not found : ${parentKey}`);
-            return;
-        }
+        const parentNode = parentKey === '0' ? this.tree.root : this.tree.findKey(parentKey);
 
         const newNode = parentNode.addChildren({
             key: key,
@@ -135,6 +144,19 @@ export default class extends Controller {
         }
         // Select the new Node.
         newNode.setActive(true);
+
+        this.manageMessage();
+    }
+
+    manageMessage() {
+
+        if (this.tree.root.children.length === 0) {
+            document.querySelector('#the-tree').style.display = 'none';
+            document.querySelector('#the-message').style.display = 'block';
+        } else {
+            document.querySelector('#the-message').style.display = 'none';
+            document.querySelector('#the-tree').style.display = 'block';
+        }
 
     }
 

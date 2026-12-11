@@ -23,3 +23,7 @@ div.wunderbaum.dark {
     --wb-bg-highlight-color: white;
     --wb-focus-border-color: #3794ff;
 }
+
+div#the-message {
+    text-align: center;
+}

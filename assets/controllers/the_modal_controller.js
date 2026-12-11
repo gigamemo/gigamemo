@@ -31,7 +31,7 @@ export default class extends Controller {
 
         document.querySelector('h5#theModalLabel').textContent = 'Add a Deck';
 
-        this.turboTarget.src = '/deck/add';
+        this.turboTarget.src = '/deck/' + key + '/add';
         console.log(this.turboTarget.src);
 
         this.modal.show();
