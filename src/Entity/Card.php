@@ -31,7 +31,7 @@ class Card
     #[ORM\Column]
     private ?float $easyFactor = null;
 
-    #[ORM\Column]
+    #[ORM\Column(name: '`interval`', type: Types::INTEGER)]
     private ?int $interval = null;
 
     #[ORM\Column]
@@ -298,13 +298,13 @@ class Card
         $this->countReduce     = 0;
         $this->countMaintain   = 0;
         $this->countExtend     = 0;
-        $this->createdAt       = new \DateTimeImmutable();
-        $this->updatedAt       = new \DateTimeImmutable();
-        $this->nextDisplayDate = new \DateTimeImmutable();
+        $this->createdAt       = new \DateTimeImmutable('today');
+        $this->updatedAt       = (new \DateTimeImmutable('today'))->modify('-1 day'); // Required for the first display of the day
+        $this->nextDisplayDate = new \DateTimeImmutable('today');
         $this->easyFactor      = 0.0;
         $this->interval        = 0;
-        $this->questionImages = new ArrayCollection();
-        $this->answerImages = new ArrayCollection();
+        $this->questionImages  = new ArrayCollection();
+        $this->answerImages    = new ArrayCollection();
     }
 
     public function getDeck(): ?Deck

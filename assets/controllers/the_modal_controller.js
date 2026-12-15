@@ -46,7 +46,7 @@ export default class extends Controller {
 
         document.querySelector('h5#theModalLabel').textContent = 'Rename a Deck';
 
-        this.turboTarget.src = '/deck/' + key + '/edit';
+        this.turboTarget.src = '/deck/' + key + '/rename';
         console.log('the_modal_controller.js load => ', this.turboTarget.src);
 
         this.modal.show();

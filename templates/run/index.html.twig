@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Run Controller{% endblock %}
+
+{% block body %}
+
+    <div class="container mt-4">
+
+        <p>Run controller</p>
+
+        {% if form is defined and form is not null %}
+        
+            <div class="card" data-bs-theme="dark">
+                <div class="card-body">
+                    {{ form_start(form) }}
+
+                    {{ form_row(form.question) }}
+                    {{ form_row(form.answerTemplate) }}
+                    {{ form_row(form.answer) }}
+
+
+                        <div class="row g-2 text-center">
+                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                                {{ form_widget(form.learning, { attr: { class: 'btn btn-primary w-100' } }) }}
+                                <small class="text-muted mt-1">{{ newLearningInterval }}</small>
+                            </div>
+
+                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                                {{ form_widget(form.reduce, { attr: { class: 'btn btn-primary w-100' } }) }}
+                                <small class="text-muted mt-1">{{ newReduceInterval }}</small>
+                            </div>
+
+                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                                {{ form_widget(form.maintain, { attr: { class: 'btn btn-primary w-100' } }) }}
+                                <small class="text-muted mt-1">{{ newMaintainInterval }}</small>
+                            </div>
+
+                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                                {{ form_widget(form.extend, { attr: { class: 'btn btn-primary  w-100' } }) }}
+                                <small class="text-muted mt-1">{{ newExtendInterval }}</small>
+                            </div>
+                        </div>
+
+                        {{ form_end(form) }}
+                </div>
+            </div>
+
+        {% else %}
+            <p>There is no card available</p>    
+        {% endif %}
+    </div>
+
+{% endblock %}

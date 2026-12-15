@@ -14,28 +14,13 @@ class CardType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('countLearning')
-            ->add('countReduce')
-            ->add('countMaintain')
-            ->add('countExtend')
-            ->add('easyFactor')
-            ->add('interval')
-            ->add('createdAt', null, [
-                'widget' => 'single_text'
-            ])
-            ->add('updatedAt', null, [
-                'widget' => 'single_text'
-            ])
-            ->add('nextDisplayDate', null, [
-                'widget' => 'single_text'
-            ])
             ->add('position')
             ->add('question')
             ->add('answer')
             ->add('answerTemplate')
             ->add('deck', EntityType::class, [
                 'class' => Deck::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name'
             ])
         ;
     }

@@ -21,13 +21,13 @@ class Deck
     #[ORM\Column(length: 70)]
     private ?string $name = null;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'deckChilds')]
+    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'deckChilds', cascade: ['remove'])]
     private ?self $deckParent = null;
 
     /**
      * @var Collection<int, self>
      */
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'deckParent')]
+    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'deckParent', cascade: ['remove'])]
     private Collection $deckChilds;
 
     #[ORM\Column]
@@ -48,9 +48,9 @@ class Deck
     public function __construct()
     {
         $this->deckChilds = new ArrayCollection();
-        $this->createdAt = new \DateTimeImmutable();
-        $this->updatedAt = new \DateTimeImmutable();
-        $this->cards = new ArrayCollection();
+        $this->createdAt  = new \DateTimeImmutable();
+        $this->updatedAt  = new \DateTimeImmutable();
+        $this->cards      = new ArrayCollection();
     }
 
     public function getId(): ?int

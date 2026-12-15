@@ -14,15 +14,15 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/card')]
 final class CardController extends AbstractController
 {
-    #[Route(name: 'app_card_index', methods: ['GET'])]
+    #[Route('/list', name: 'app_card_list', methods: ['GET'])]
     public function index(CardRepository $cardRepository): Response
     {
-        return $this->render('card/index.html.twig', [
+        return $this->render('card/list.html.twig', [
             'cards' => $cardRepository->findAll(),
         ]);
     }
 
-    #[Route('/new', name: 'app_card_new', methods: ['GET', 'POST'])]
+    #[Route('/add', name: 'app_card_add', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $card = new Card();
@@ -33,10 +33,10 @@ final class CardController extends AbstractController
             $entityManager->persist($card);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_card_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_main', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('card/new.html.twig', [
+        return $this->render('card/add.html.twig', [
             'card' => $card,
             'form' => $form,
         ]);
@@ -59,7 +59,7 @@ final class CardController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_card_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_card_list', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('card/edit.html.twig', [
@@ -76,6 +76,6 @@ final class CardController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_card_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_card_list', [], Response::HTTP_SEE_OTHER);
     }
 }

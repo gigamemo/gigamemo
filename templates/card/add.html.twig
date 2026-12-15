@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add a Card{% endblock %}
+
+{% block body %}
+
+    <div class="container" data-bs-theme="dark">
+        <h1>Add Card</h1>
+
+        {{ include('card/_form.html.twig') }}
+
+        <a href="{{ path('app_card_list') }}">back to list</a>
+    </div>
+
+{% endblock %}

@@ -61,8 +61,8 @@ final class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/{id<\d+>}/edit', name: 'app_deck_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Deck $deck, EntityManagerInterface $entityManager): Response
+    #[Route('/{id<\d+>}/rename', name: 'app_deck_rename', methods: ['GET', 'POST'])]
+    public function rename(Request $request, Deck $deck, EntityManagerInterface $entityManager): Response
     {
 
         $form = $this->createForm(DeckType::class, $deck);
@@ -82,12 +82,12 @@ final class DeckController extends AbstractController
                 ]);
             }
 
-            return $this->render('deck/edit.html.twig', [
+            return $this->render('deck/rename.html.twig', [
                 'deck' => $deck,
                 'form' => $form,
             ], new Response(null, Response::HTTP_UNPROCESSABLE_ENTITY));
         }
-        return $this->render('deck/edit.html.twig', [
+        return $this->render('deck/rename.html.twig', [
             'deck' => $deck,
             'form' => $form,
         ]);

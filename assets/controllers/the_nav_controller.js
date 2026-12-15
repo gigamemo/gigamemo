@@ -11,8 +11,9 @@ export default class extends Controller {
         'renameDeck',
         'deleteDeck',
         /* Top */ 'dropdownCard',
-        'listCard',
-        'editCard'
+        'addCard',
+        'editCard',
+        'listCard'
     ];
 
     connect() {
@@ -89,6 +90,10 @@ export default class extends Controller {
                 if (status === 'enable') this.dropdownCardTarget.classList.remove('disabled');
                 if (status === 'disable') this.dropdownCardTarget.classList.add('disabled');
             }
+            if (btn === 'add') {
+                if (status === 'enable') this.addCardTarget.classList.remove('disabled');
+                if (status === 'disable') this.addCardTarget.classList.add('disabled');
+            }
             if (btn === 'list') {
                 if (status === 'enable') this.listCardTarget.classList.remove('disabled');
                 if (status === 'disable') this.listCardTarget.classList.add('disabled');
@@ -106,6 +111,7 @@ export default class extends Controller {
         const key = event.detail.key;
         console.log('the_nav_controller.js => receive event wunderkey => ', key);
         this.dropdownDeckTarget.dataset.idDeck = key;
+        this.runDeckTarget.href = '/deck/run/' + key;
     }
 
 

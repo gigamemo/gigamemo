@@ -14,7 +14,6 @@
                         {# Top Deck dropdown menu #}
                         data-the-nav-target="dropdownDeck"
                         data-id-deck='0'
-                        href="#"
                         role="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
@@ -24,11 +23,10 @@
                     <ul class="dropdown-menu">
                         <li>
                             <a
-                                class="dropdown-item disabled"
+                                class="dropdown-item"
                                 {# Run dropdown menu item #}
                                 data-the-nav-target="runDeck"
                                 href="#"
-                                data-action="click->nav#run"
                             >Run</a>
                         </li>
                         <li>
@@ -61,14 +59,23 @@
                             >
                                 Delete
                             </button>
+                        </li>
+                        <li>
+                            <a
+                                class="dropdown-item text-danger"
+                                {# Clear all dropdown menu item #}
+                                data-the-nav-target="clearAllDeck"
+                                href="{{ path('app_clear_all_deck') }}"
+                            >Clear All</a>
                         </li>   
+   
                     </ul>
                 </li>
 
                 <!-- menu Card -->
                 <li class="nav-item dropdown">
                     <a
-                        class="nav-link dropdown-toggle disabled"
+                        class="nav-link dropdown-toggle"
                         {# Top Card dropdown menu #}
                         data-the-nav-target="dropdownCard"
                         data-id-card='0'
@@ -80,18 +87,31 @@
                         Card
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a
-                                class="dropdown-item"
+                        <li>
+                            <a
+                                class="dropdown-item disabled"
+                                {# Add dropdown menu item #}
+                                data-the-nav-target="addCard"
+                                href="{{ path('app_card_add') }}"
+                            >Add</a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item disabled"
                                 {# Edit dropdown menu item #}
                                 data-the-nav-target="editCard"
                                 href="#"
-                            >Edit</a></li>
-                        <li><a
-                                class="dropdown-item"
+                            >Edit</a>
+                        </li>
+                        <li>
+                            <a
+                                class="dropdown-item disabled"
                                 {# List dropdown menu item #}
                                 data-the-nav-target="listCard"
-                                href="#"
-                            >List</a></li>
+                                href="{{ path('app_card_list') }}"
+                            >List</a>
+                        </li>
                     </ul>
                 </li>
             </ul>

@@ -53,6 +53,8 @@ export default class extends Controller {
                         console.log('the_tree_controller.js send dropdown event');
                         document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'enable' } }));
                         document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'enable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'add', status: 'enable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'list', status: 'enable' } }));
 
                         // Send to nav_controller => Set the deck key
                         console.log('the_tree_controller.js send wunderkey event');
@@ -63,6 +65,7 @@ export default class extends Controller {
                         // Send to nav_controller => Set the deck menu insensitive
                         document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'disable' } }));
                         document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'disable' } }));
+                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'add', status: 'disable' } }));
 
                         console.log('the_tree_controller.js send wunderkey event');
                         document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: 0 } }));
@@ -146,6 +149,14 @@ export default class extends Controller {
         newNode.setActive(true);
 
         this.manageMessage();
+
+        // Send to nav_controller => Set the card menu sensitive
+        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'all', status: 'enable' } }));
+
+        // Send to nav_controller => Set the card edit menu sensitive
+        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'edit', status: 'enable' } }));
+
+
     }
 
     manageMessage() {
