@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Card;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -16,18 +17,11 @@ class RunType extends AbstractType
             ->add('question')
             ->add('answerTemplate')
             ->add('answer')
-        ;
-
-        $buttonOptions = [
-            'attr' => ['class' => 'btn btn-primary w-100'],
-            'row_attr' => ['class' => 'flex-fill'],
-        ];
-
-        $builder
-            ->add('learning', SubmitType::class, $buttonOptions + ['label' => 'Learning'])
-            ->add('reduce',   SubmitType::class, $buttonOptions + ['label' => 'Reduce'])
-            ->add('maintain', SubmitType::class, $buttonOptions + ['label' => 'Maintain'])
-            ->add('extend',   SubmitType::class, $buttonOptions + ['label' => 'Extend'])
+            ->add('check',    ButtonType::class)
+            ->add('learning', SubmitType::class)
+            ->add('reduce',   SubmitType::class)
+            ->add('maintain', SubmitType::class)
+            ->add('extend',   SubmitType::class)
         ;
     }
 

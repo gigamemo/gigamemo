@@ -27,3 +27,12 @@ div.wunderbaum.dark {
 div#the-message {
     text-align: center;
 }
+
+.hidden {
+    visibility: hidden;
+}
+
+.form-control-auto {
+    field-sizing: content;
+    resize: none;
+}

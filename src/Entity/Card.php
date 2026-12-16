@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Model\ButtonAction;
 use App\Repository\CardRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -27,6 +28,9 @@ class Card
 
     #[ORM\Column]
     private ?int $countExtend = null;
+
+    #[ORM\Column(enumType: ButtonAction::class)]
+    private ?ButtonAction $lastButton = null;
 
     #[ORM\Column]
     private ?float $easyFactor = null;
@@ -298,6 +302,7 @@ class Card
         $this->countReduce     = 0;
         $this->countMaintain   = 0;
         $this->countExtend     = 0;
+        $this->lastButton      = ButtonAction::UNKNOWN;
         $this->createdAt       = new \DateTimeImmutable('today');
         $this->updatedAt       = (new \DateTimeImmutable('today'))->modify('-1 day'); // Required for the first display of the day
         $this->nextDisplayDate = new \DateTimeImmutable('today');
@@ -315,6 +320,18 @@ class Card
     public function setDeck(?Deck $deck): static
     {
         $this->deck = $deck;
+
+        return $this;
+    }
+
+    public function getLastButton(): ?ButtonAction
+    {
+        return $this->lastButton;
+    }
+
+    public function setLastButton(ButtonAction $lastButton): static
+    {
+        $this->lastButton = $lastButton;
 
         return $this;
     }

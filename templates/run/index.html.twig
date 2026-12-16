@@ -10,43 +10,66 @@
 
         {% if form is defined and form is not null %}
         
-            <div class="card" data-bs-theme="dark">
+            <div class="card" data-controller='the-card' data-bs-theme="dark">
                 <div class="card-body">
                     {{ form_start(form) }}
 
-                    {{ form_row(form.question) }}
-                    {{ form_row(form.answerTemplate) }}
-                    {{ form_row(form.answer) }}
+                    {{ form_row(form.question,{
+                        'attr' : { 'class' : 'form-control-auto' }
+                        }) 
+                    }}
 
+                    {{ form_row(form.answerTemplate,{
+                        'label' : 'Test zone',
+                        'row_attr' : { 'class' :'mt-4'},
+                        'attr' : { 'class' : 'form-control-auto' }
+                        }) 
+                    }}
 
-                        <div class="row g-2 text-center">
-                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
-                                {{ form_widget(form.learning, { attr: { class: 'btn btn-primary w-100' } }) }}
-                                <small class="text-muted mt-1">{{ newLearningInterval }}</small>
-                            </div>
+                    {{ form_row(form.answer,{
+                        'row_attr': { 'class' : 'mt-4 hidden' , 'data-the-card-target' : 'answer'},
+                        'attr' : { 'class' : 'form-control-auto' }
+                        }) 
+                    }}
 
-                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
-                                {{ form_widget(form.reduce, { attr: { class: 'btn btn-primary w-100' } }) }}
-                                <small class="text-muted mt-1">{{ newReduceInterval }}</small>
-                            </div>
+                    {{ form_row(form.check, {
+                        'label' : 'Check the answer', 
+                        'row_attr': { 'class': 'text-center my-4 p-4' , 'data-the-card-target' : 'checkBtn'},
+                        'attr' : { 'class' : 'btn-primary' ,'data-action' : 'click->the-card#click'} 
+                        }) 
+                    }}
 
-                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
-                                {{ form_widget(form.maintain, { attr: { class: 'btn btn-primary w-100' } }) }}
-                                <small class="text-muted mt-1">{{ newMaintainInterval }}</small>
-                            </div>
-
-                            <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
-                                {{ form_widget(form.extend, { attr: { class: 'btn btn-primary  w-100' } }) }}
-                                <small class="text-muted mt-1">{{ newExtendInterval }}</small>
-                            </div>
+                    <div class="row g-2 text-center hidden" data-the-card-target="actionBtn">
+                        <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                            {{ form_widget(form.learning, { attr: { class: 'btn-primary w-100' } }) }}
+                            <small class="text-muted mt-1">{{ newLearningInterval }}</small>
                         </div>
 
-                        {{ form_end(form) }}
+                        <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                            {{ form_widget(form.reduce, { attr: { class: 'btn-primary w-100' } }) }}
+                            <small class="text-muted mt-1">{{ newReduceInterval }}</small>
+                        </div>
+
+                        <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                            {{ form_widget(form.maintain, { attr: { class: 'btn-primary w-100' } }) }}
+                            <small class="text-muted mt-1">{{ newMaintainInterval }}</small>
+                        </div>
+
+                        <div class="col-6 col-md-3 d-flex flex-column align-items-stretch">
+                            {{ form_widget(form.extend, { attr: { class: 'btn-primary  w-100' } }) }}
+                            <small class="text-muted mt-1">{{ newExtendInterval }}</small>
+                        </div>
+                        {% if lastButton is defined and lastButton is not null %}
+                            <p>last click on {{ lastButton.value }}</p>    
+                        {% endif %}
+                    </div>
+
+                    {{ form_end(form) }}
                 </div>
             </div>
 
         {% else %}
-            <p>There is no card available</p>    
+            <p class="h4 text-center">There is no card available</p>    
         {% endif %}
     </div>
 

@@ -5,9 +5,12 @@ namespace App\Controller\Run;
 use App\Entity\Card;
 use App\Entity\Deck;
 use App\Form\RunType;
+use App\Model\ButtonAction;
 use App\Repository\CardRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\SubmitButton;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -28,17 +31,20 @@ final class RunController extends AbstractController
         EntityManagerInterface $entityManager
     ): Response {
 
+        // Try to find a card
         $card = $cardRepository->searchNextCard($deck);
 
-        // If no more card
+        // If there is no more card
         if ($card === null) {
 
-            // try to reset the learning card
+            // Resetting cards currently in learning (i.e., interval = 0).
             $cardRepository->resetLearningCard();
-            // Continue if now there is still a learning card
+
+            // Continuing with cards currently in learning.
             $card = $cardRepository->searchNextCard($deck);
         }
 
+        // Exiting if no cards remain.
         if ($card !== null) {
 
             $form = $this->createForm(RunType::class, $card);
@@ -49,13 +55,7 @@ final class RunController extends AbstractController
 
                 if ($form->isValid()) {
 
-                    $button = match (true) {
-                        $form->get('learning')->isClicked() => 'learning',
-                        $form->get('reduce')->isClicked()   => 'reduce',
-                        $form->get('maintain')->isClicked() => 'maintain',
-                        $form->get('extend')->isClicked()   => 'extend',
-                        default => null,
-                    };
+                    $button = $this->getClickedButton($form);
 
                     $today = new \DateTimeImmutable('today');
                     $interval = $card->getInterval();
@@ -66,12 +66,7 @@ final class RunController extends AbstractController
                     $newInterval = $this->calculateNewInterval($interval, $easyFactor, $button);
 
                     // 2. Limit the easyFactor
-                    $delta = match ($button) {
-                        'learning' => -0.20,
-                        'reduce'   => -0.10,
-                        'maintain' => 0.00,
-                        'extend'   => 0.15,
-                    };
+                    $delta = $button->getDelta();
 
                     $newEasyFactor = min(self::MAX_EASY_FACTOR, max(self::MIN_EASY_FACTOR, $easyFactor + $delta));
 
@@ -80,6 +75,7 @@ final class RunController extends AbstractController
                     $card->setEasyFactor($newEasyFactor);
                     $card->setNextDisplayDate($today->modify("+{$newInterval} days"));
                     $card->setUpdatedAt(new \DateTimeImmutable('today'));
+                    $card->setLastButton($button);
 
                     // 4. Update button counters
                     $this->updateCounter($button, $card);
@@ -90,36 +86,13 @@ final class RunController extends AbstractController
                 }
             }
 
-            $newLearningInterval = $this->calculateNewInterval(
-                $card->getInterval(),
-                $card->getEasyFactor(),
-                'learning'
-            );
-
-            $newReduceInterval = $this->calculateNewInterval(
-                $card->getInterval(),
-                $card->getEasyFactor(),
-                'reduce'
-            );
-
-            $newMaintainInterval = $this->calculateNewInterval(
-                $card->getInterval(),
-                $card->getEasyFactor(),
-                'maintain'
-            );
-
-            $newExtendInterval = $this->calculateNewInterval(
-                $card->getInterval(),
-                $card->getEasyFactor(),
-                'extend'
-            );
-
             return $this->render('run/index.html.twig', [
                 'form' => $form,
-                'newLearningInterval' => $newLearningInterval,
-                'newReduceInterval'   => $newReduceInterval,
-                'newMaintainInterval' => $newMaintainInterval,
-                'newExtendInterval'   => $newExtendInterval,
+                'newLearningInterval' => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::LEARNING),
+                'newReduceInterval'   => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::REDUCE),
+                'newMaintainInterval' => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::MAINTAIN),
+                'newExtendInterval'   => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::EXTEND),
+                'lastButton'          => $card->getLastButton()
             ]);
         }
 
@@ -138,27 +111,27 @@ final class RunController extends AbstractController
         return $this->redirectToRoute('app_main');
     }
 
-    private function calculateNewInterval(int $interval, float $easyFactor, string $button): int
+    private function calculateNewInterval(int $interval, float $easyFactor, ButtonAction $button): int
     {
 
         if ($interval === 0) {
-            if ($button === 'learning') {
+            if ($button === ButtonAction::LEARNING) {
                 $newInterval = 0;
             } else {
                 $newInterval = 1;
             }
         } else {
             switch ($button) {
-                case 'learning':
+                case ButtonAction::LEARNING:
                     $newInterval = 0;
                     break;
-                case 'reduce':
+                case ButtonAction::REDUCE:
                     $newInterval = max(1, (int) floor($interval * 0.7));
                     break;
-                case 'maintain':
+                case ButtonAction::MAINTAIN:
                     $newInterval = max($interval + 1, (int) floor($interval * 1.2));
                     break;
-                case 'extend':
+                case ButtonAction::EXTEND:
                     $newInterval = max($interval + 1, (int) floor($interval * $easyFactor));
                     break;
                 default:
@@ -168,22 +141,40 @@ final class RunController extends AbstractController
         return $newInterval;
     }
 
-    private function updateCounter(string $button, Card $card): void
+    private function updateCounter(ButtonAction $button, Card $card): void
     {
 
         switch ($button) {
-            case 'learning':
+            case ButtonAction::LEARNING:
                 $card->setCountLearning($card->getCountLearning() + 1);
                 break;
-            case 'reduce':
+            case ButtonAction::REDUCE:
                 $card->setCountReduce($card->getCountReduce() + 1);
                 break;
-            case 'maintain':
+            case ButtonAction::MAINTAIN:
                 $card->setCountMaintain($card->getCountMaintain() + 1);
                 break;
-            case 'extend':
+            case ButtonAction::EXTEND:
                 $card->setCountExtend($card->getCountExtend() + 1);
                 break;
         }
+    }
+
+
+    private function getClickedButton(FormInterface $form): ?ButtonAction
+    {
+        foreach (ButtonAction::cases() as $action) {
+            if (!$form->has($action->value)) {
+                continue;
+            }
+
+            $field = $form->get($action->value);
+
+            if ($field instanceof SubmitButton && $field->isClicked()) {
+                return $action;
+            }
+        }
+
+        return null;
     }
 }
