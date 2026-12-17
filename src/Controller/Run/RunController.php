@@ -7,6 +7,7 @@ use App\Entity\Deck;
 use App\Form\RunType;
 use App\Model\ButtonAction;
 use App\Repository\CardRepository;
+use App\Repository\DeckRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -14,6 +15,7 @@ use Symfony\Component\Form\SubmitButton;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 
 #[Route('/deck/')]
 final class RunController extends AbstractController
@@ -23,25 +25,29 @@ final class RunController extends AbstractController
     private const MIN_EASY_FACTOR     = 1.3;
     private const MAX_EASY_FACTOR     = 2.8;
 
-    #[Route('run/{id}', name: 'app_run_index', methods: ['GET', 'POST'])]
+    #[Route('run/{id<\d+>}', name: 'app_run_index', methods: ['GET', 'POST'])]
     public function index(
-        Deck $deck,
+        int $id,
         Request $request,
         CardRepository $cardRepository,
+        DeckRepository $deckRepository,
         EntityManagerInterface $entityManager
     ): Response {
 
+        // /deck/ron/0 => $id = 0 => $deck = null => sercah on all decks.
+        $deck = $deckRepository->find($id);
+
         // Try to find a card
-        $card = $cardRepository->searchNextCard($deck);
+        $card = $cardRepository->searchNextCardInDecks($deck);
 
         // If there is no more card
         if ($card === null) {
 
             // Resetting cards currently in learning (i.e., interval = 0).
-            $cardRepository->resetLearningCard();
+            $cardRepository->resetLearningCardInDecks($deck);
 
             // Continuing with cards currently in learning.
-            $card = $cardRepository->searchNextCard($deck);
+            $card = $cardRepository->searchNextCardInDecks($deck);
         }
 
         // Exiting if no cards remain.
@@ -82,7 +88,7 @@ final class RunController extends AbstractController
 
                     $entityManager->flush();
 
-                    return $this->redirectToRoute('app_run_index', ['id' => $deck->getId()]);
+                    return $this->redirectToRoute('app_run_index',  ['id' => (($deck !== null) ? $deck->getId() : 0)]);
                 }
             }
 
