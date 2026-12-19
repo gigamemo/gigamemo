@@ -69,10 +69,13 @@ final class TreeController extends AbstractController
             $children[] = $this->buildWunderbaumNode($childDeck, $depth + 1);
         }
 
+        $nb = count($deck->getCards());
+
         $node = [
-            'title' => $deck->getName(),
-            'key' => (string) $deck->getId(), // Usefull for finding the deck on JS side
+            'title' => $deck->getName() . ($nb ? " ($nb)" : ''),
+            'key' => (string) $deck->getId(),
         ];
+
 
         // Expand only the first level if there are children
         if ($depth === 0 && count($children) > 0) {

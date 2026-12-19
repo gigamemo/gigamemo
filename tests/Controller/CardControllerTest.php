@@ -56,7 +56,7 @@ final class CardControllerTest extends WebTestCase
             'card[easyFactor]' => 'Testing',
             'card[interval]' => 'Testing',
             'card[createdAt]' => 'Testing',
-            'card[updatedAt]' => 'Testing',
+            'card[lastCycleDate]' => 'Testing',
             'card[nextDisplayDate]' => 'Testing',
             'card[position]' => 'Testing',
             'card[question]' => 'Testing',
@@ -82,7 +82,7 @@ final class CardControllerTest extends WebTestCase
         $fixture->setEasyFactor('My Title');
         $fixture->setInterval('My Title');
         $fixture->setCreatedAt('My Title');
-        $fixture->setUpdatedAt('My Title');
+        $fixture->setLastCycleDate('My Title');
         $fixture->setNextDisplayDate('My Title');
         $fixture->setPosition('My Title');
         $fixture->setQuestion('My Title');
@@ -112,7 +112,7 @@ final class CardControllerTest extends WebTestCase
         $fixture->setEasyFactor('Value');
         $fixture->setInterval('Value');
         $fixture->setCreatedAt('Value');
-        $fixture->setUpdatedAt('Value');
+        $fixture->setLastCycleDate('Value');
         $fixture->setNextDisplayDate('Value');
         $fixture->setPosition('Value');
         $fixture->setQuestion('Value');
@@ -133,7 +133,7 @@ final class CardControllerTest extends WebTestCase
             'card[easyFactor]' => 'Something New',
             'card[interval]' => 'Something New',
             'card[createdAt]' => 'Something New',
-            'card[updatedAt]' => 'Something New',
+            'card[lastCycleDate]' => 'Something New',
             'card[nextDisplayDate]' => 'Something New',
             'card[position]' => 'Something New',
             'card[question]' => 'Something New',
@@ -153,7 +153,7 @@ final class CardControllerTest extends WebTestCase
         self::assertSame('Something New', $fixture[0]->getEasyFactor());
         self::assertSame('Something New', $fixture[0]->getInterval());
         self::assertSame('Something New', $fixture[0]->getCreatedAt());
-        self::assertSame('Something New', $fixture[0]->getUpdatedAt());
+        self::assertSame('Something New', $fixture[0]->getLastCycleDate());
         self::assertSame('Something New', $fixture[0]->getNextDisplayDate());
         self::assertSame('Something New', $fixture[0]->getPosition());
         self::assertSame('Something New', $fixture[0]->getQuestion());
@@ -174,7 +174,7 @@ final class CardControllerTest extends WebTestCase
         $fixture->setEasyFactor('Value');
         $fixture->setInterval('Value');
         $fixture->setCreatedAt('Value');
-        $fixture->setUpdatedAt('Value');
+        $fixture->setLastCycleDate('Value');
         $fixture->setNextDisplayDate('Value');
         $fixture->setPosition('Value');
         $fixture->setQuestion('Value');

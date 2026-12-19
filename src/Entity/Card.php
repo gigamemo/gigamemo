@@ -42,7 +42,7 @@ class Card
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $updatedAt = null;
+    private ?\DateTimeImmutable $lastCycleDate = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $nextDisplayDate = null;
@@ -164,14 +164,14 @@ class Card
         return $this;
     }
 
-    public function getUpdatedAt(): ?\DateTimeImmutable
+    public function getLastCycleDate(): ?\DateTimeImmutable
     {
-        return $this->updatedAt;
+        return $this->lastCycleDate;
     }
 
-    public function setUpdatedAt(\DateTimeImmutable $updatedAt): static
+    public function setLastCycleDate(\DateTimeImmutable $lastCycleDate): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->lastCycleDate = $lastCycleDate;
 
         return $this;
     }
@@ -304,7 +304,7 @@ class Card
         $this->countExtend     = 0;
         $this->lastButton      = ButtonAction::UNKNOWN;
         $this->createdAt       = new \DateTimeImmutable('today');
-        $this->updatedAt       = (new \DateTimeImmutable('today'))->modify('-1 day'); // Required for the first display of the day
+        $this->lastCycleDate   = (new \DateTimeImmutable('today'))->modify('-1 day'); // Required for the first display of the day
         $this->nextDisplayDate = new \DateTimeImmutable('today');
         $this->easyFactor      = 0.0;
         $this->interval        = 0;

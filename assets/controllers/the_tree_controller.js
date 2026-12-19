@@ -37,14 +37,25 @@ export default class extends Controller {
                 element: this.element,
                 checkbox: true,
                 source: data,
+                rowHeightPx: 40,
+                icon: (e) => {
+                    if (e.node.statusNodeType) {
+                        return null;
+                    }
+                    return "bi bi-folder";
+                },
                 init: (event) => {
                     console.log('the_tree_controller.js Init');
                     event.tree.setFocus();
+                    this.tree.selectAll();
                 },
                 activate: (event) => {
-                    console.log('the_tree_controller.js ', event.node.key);
+                    const node = event.node;
+                    // console.log('the_tree_controller.js  Node.key :', node.key);
+                    // console.log('the_tree_controller.js  Selected:', node.isSelected());
+                    node.toggleSelected();
                 },
-                selectMode: "single",
+                selectMode: "multi",
                 select: function (e) {
 
                     if (e.flag == true) {

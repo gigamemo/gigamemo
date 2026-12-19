@@ -18,7 +18,7 @@
                     <th>EasyFactor</th>
                     <th>Interval</th>
                     <th>CreatedAt</th>
-                    <th>UpdatedAt</th>
+                    <th>LastCycleDate</th>
                     <th>NextDisplayDate</th>
                     <th>Position</th>
                     <th>Question</th>
@@ -38,7 +38,7 @@
                         <td>{{ card.easyFactor }}</td>
                         <td>{{ card.interval }}</td>
                         <td>{{ card.createdAt ? card.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                        <td>{{ card.updatedAt ? card.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                        <td>{{ card.lastCycleDate ? card.lastCycleDate|date('Y-m-d H:i:s') : '' }}</td>
                         <td>{{ card.nextDisplayDate ? card.nextDisplayDate|date('Y-m-d H:i:s') : '' }}</td>
                         <td>{{ card.position }}</td>
                         <td>{{ card.question }}</td>

@@ -17,6 +17,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+div.wunderbaum .wb-title {
+    font-size: 1.2rem;
+}
+
+
 div.wunderbaum.dark {
     --wb-node-text-color: #d4d4d4;
     --wb-background-color: #0b0f19;

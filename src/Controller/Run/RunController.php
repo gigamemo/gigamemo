@@ -80,7 +80,7 @@ final class RunController extends AbstractController
                     $card->setInterval($newInterval);
                     $card->setEasyFactor($newEasyFactor);
                     $card->setNextDisplayDate($today->modify("+{$newInterval} days"));
-                    $card->setUpdatedAt(new \DateTimeImmutable('today'));
+                    $card->setLastCycleDate(new \DateTimeImmutable('today'));
                     $card->setLastButton($button);
 
                     // 4. Update button counters

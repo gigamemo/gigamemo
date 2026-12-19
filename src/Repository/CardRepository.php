@@ -30,7 +30,7 @@ class CardRepository extends ServiceEntityRepository
     {
         $query = $this->createQueryBuilder('c')
             ->andWhere('c.nextDisplayDate <= CURRENT_DATE()')
-            ->andWhere('c.updatedAt != CURRENT_DATE()')
+            ->andWhere('c.lastCycleDate != CURRENT_DATE()')
             ->setMaxResults(1);
 
         if ($deck !== null) {
@@ -86,7 +86,7 @@ class CardRepository extends ServiceEntityRepository
 
 
     /**
-     * Resets `updatedAt` to yesterday for learning cards due today in the deck hierarchy.
+     * Resets `lastCycleDate` to yesterday for learning cards due today in the deck hierarchy.
      *
      * Targets cards in the given deck and its descendants that have a zero interval
      * and a next display date equal to today, returning the number of updated rows.
@@ -101,8 +101,8 @@ class CardRepository extends ServiceEntityRepository
 
         $query = $this->createQueryBuilder('c')
             ->update()
-            // Set updatedAt to yesterday so the card is no longer treated as updated today
-            ->set('c.updatedAt', 'DATE_SUB(CURRENT_DATE(), 1, \'DAY\')')
+            // Set lastCycleDate to yesterday so the card is no longer treated as updated today
+            ->set('c.lastCycleDate', 'DATE_SUB(CURRENT_DATE(), 1, \'DAY\')')
             // Target learning cards still at interval 0
             ->andWhere('c.interval = :zero')
             // Only affect cards scheduled for today
@@ -139,7 +139,7 @@ class CardRepository extends ServiceEntityRepository
             ->set('c.interval', ':zero')
             ->setParameter('zero', 0)
             ->set('c.nextDisplayDate', 'CURRENT_DATE()')
-            ->set('c.updatedAt', 'DATE_SUB(CURRENT_DATE(), 1, \'DAY\')')
+            ->set('c.lastCycleDate', 'DATE_SUB(CURRENT_DATE(), 1, \'DAY\')')
             ->set('c.createdAt', 'DATE_SUB(CURRENT_DATE(), 1, \'DAY\')')
             ->set('c.easyFactor', 0.0)
             ->getQuery()
