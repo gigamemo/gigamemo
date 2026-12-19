@@ -57,6 +57,8 @@ final class CardController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $card->setUpdatedAt(new \DateTimeImmutable('today'));
             $entityManager->flush();
 
             return $this->redirectToRoute('app_card_list', [], Response::HTTP_SEE_OTHER);

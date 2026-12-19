@@ -60,12 +60,15 @@
                             <small class="text-muted mt-1">{{ newExtendInterval }}</small>
                         </div>
                         {% if lastButton is defined and lastButton is not null %}
-                            <p>last click on {{ lastButton.value }}</p>    
+                            <p>last click on '{{ lastButton.value }}'</p>    
                         {% endif %}
                     </div>
 
                     {{ form_end(form) }}
+                    <div class="text-center">Creation date :: {{ card.createdAt|format_datetime(pattern = 'dd-MM-yyyy') }}</div>
+                    <div class="text-center">Last Update :: {{ card.updatedAt|format_datetime(pattern = 'dd-MM-yyyy') }}</div>
                 </div>
+            
             </div>
 
         {% else %}

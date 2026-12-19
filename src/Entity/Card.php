@@ -75,6 +75,9 @@ class Card
     #[ORM\JoinColumn(nullable: false)]
     private ?Deck $deck = null;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $updatedAt = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -304,6 +307,7 @@ class Card
         $this->countExtend     = 0;
         $this->lastButton      = ButtonAction::UNKNOWN;
         $this->createdAt       = new \DateTimeImmutable('today');
+        $this->updatedAt       = new \DateTimeImmutable('today');
         $this->lastCycleDate   = (new \DateTimeImmutable('today'))->modify('-1 day'); // Required for the first display of the day
         $this->nextDisplayDate = new \DateTimeImmutable('today');
         $this->easyFactor      = 0.0;
@@ -332,6 +336,18 @@ class Card
     public function setLastButton(ButtonAction $lastButton): static
     {
         $this->lastButton = $lastButton;
+
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?\DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(\DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }

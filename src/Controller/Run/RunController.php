@@ -94,6 +94,7 @@ final class RunController extends AbstractController
 
             return $this->render('run/index.html.twig', [
                 'form' => $form,
+                'card' => $card,
                 'newLearningInterval' => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::LEARNING),
                 'newReduceInterval'   => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::REDUCE),
                 'newMaintainInterval' => $this->calculateNewInterval($card->getInterval(), $card->getEasyFactor(), ButtonAction::MAINTAIN),

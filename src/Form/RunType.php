@@ -36,6 +36,7 @@ class RunType extends AbstractType
             ->add('reduce',   SubmitType::class)
             ->add('maintain', SubmitType::class)
             ->add('extend',   SubmitType::class)
+
         ;
     }
 
