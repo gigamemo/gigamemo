@@ -5,8 +5,10 @@ export default class extends Controller {
 
     // All top dropdown menu and all items
     static targets = [
+        'run',
         /* Top */ 'dropdownDeck',
-        'runDeck',
+        'runForm',
+        'deckIds',
         'addDeck',
         'renameDeck',
         'deleteDeck',
@@ -18,101 +20,133 @@ export default class extends Controller {
 
     connect() {
 
-        // Lesson the "dropdown" event
-        this.dropdownHandler = this.dropdown.bind(this);
-        document.addEventListener('dropdown', this.dropdownHandler);
+        // Lesson the "wundertabkey" event
+        this.wundertabkeyHandler = this.wundertabkey.bind(this);
+        document.addEventListener('wundertabkey', this.wundertabkeyHandler);
 
-        // Lesson the "wunderkey" event
-        this.wunderkeyHandler = this.wunderkey.bind(this);
-        document.addEventListener('wunderkey', this.wunderkeyHandler);
+        // Lesson the "nav:update" event
+        this.navupdateHandler = this.navupdate.bind(this);
+        document.addEventListener('nav:update', this.navupdateHandler);
 
     }
 
-    clickButtonAdd() {
+    disconnect() {
+        document.removeEventListener('wundertabkey', this.wundertabkeyHandler);
+        document.removeEventListener('nav:update', this.navupdateHandler);
+    }
 
-        const key = this.dropdownDeckTarget.dataset.idDeck;
+    clickDeckAdd() {
+
+        const input = this.deckIdsTarget.querySelector('input');
+        const key = input !== null ? input.value : 0;
+
         console.log('the_nav_controller.js send nav:load:add => key ', key);
         document.dispatchEvent(new CustomEvent('nav:load:add', { detail: { key: key } }));
 
     }
 
+    clickDeckRename() {
 
-    clickButtonRename() {
+        const input = this.deckIdsTarget.querySelector('input');
+        const key = input !== null ? input.value : 0;
 
-        const key = this.dropdownDeckTarget.dataset.idDeck;
         console.log('the_nav_controller.js send nav:load:rename => key ', key);
         document.dispatchEvent(new CustomEvent('nav:load:rename', { detail: { key: key } }));
 
     }
 
-    clickButtonDelete() {
+    clickDeckDelete() {
 
-        const key = this.dropdownDeckTarget.dataset.idDeck;
+        const input = this.deckIdsTarget.querySelector('input');
+        const key = input !== null ? input.value : 0;
+
         console.log('the_nav_controller.js send nav:load:delete => key ', key);
         document.dispatchEvent(new CustomEvent('nav:load:delete', { detail: { key: key } }));
 
     }
 
 
-    /* Process dropdown event */
-    dropdown(event) {
+    /* Process wendertabkey event */
+    wundertabkey(event) {
 
-        console.log('the_nav_controller.js => receive event dropdown => ', event.detail.menu, ' :: Btn => ', event.detail.btn, ' :: Status => ', event.detail.status);
+        const tabkey = event.detail.tabkey;
+        console.log('the_nav_controller.js => receive event wundertabkey => ', tabkey);
+        console.log(typeof tabkey);
 
-        const menu = event.detail.menu;
-        const btn = event.detail.btn;
-        const status = event.detail.status;
+        const tabList = JSON.parse(tabkey);
 
-        if (menu === 'deck') {
-            if (btn === 'all') {
-                if (status === 'enable') this.dropdownDeckTarget.classList.remove('disabled');
-                if (status === 'disable') this.dropdownDeckTarget.classList.add('disabled');
+        this.deckIdsTarget.innerHTML = '';
+
+        tabList.forEach(id => {
+            const input = document.createElement('input');
+
+            input.type = 'hidden';
+            input.name = 'deck_ids[]';
+            input.value = id;
+
+            this.deckIdsTarget.appendChild(input);
+        });
+
+    }
+
+
+    /* Process nav:update event */
+    navupdate(event) {
+
+        const nbNodeInTree = event.detail.nbNodeInTree;
+        const nbNodeSelected = event.detail.nbNodeSelected;
+
+        console.log('nbNodeInTree => ', nbNodeInTree);
+        console.log('nbNodeSelected => ', nbNodeSelected);
+
+        // If no node exist only Deck/Add is avalaible
+        if (nbNodeInTree === 0) {
+
+            this.dropdownDeckTarget.classList.remove('disabled');
+            this.addDeckTarget.classList.remove('disabled');
+            this.renameDeckTarget.classList.add('disabled');
+            this.deleteDeckTarget.classList.add('disabled');
+            this.dropdownCardTarget.classList.add('disabled');
+
+        } else {
+
+            // If no node selected => no menu available
+            if (nbNodeSelected === 0) {
+
+                this.runTarget.classList.add('disabled');
+                this.dropdownDeckTarget.classList.remove('disabled');
+                this.dropdownCardTarget.classList.add('disabled');
+                this.renameDeckTarget.classList.add('disabled');
+                this.deleteDeckTarget.classList.add('disabled');
+
+            } else if (nbNodeSelected === 1) {
+
+                this.runTarget.classList.remove('disabled');
+                this.dropdownDeckTarget.classList.remove('disabled');
+                this.addDeckTarget.classList.remove('disabled');
+                this.renameDeckTarget.classList.remove('disabled');
+                this.deleteDeckTarget.classList.remove('disabled');
+                this.dropdownCardTarget.classList.remove('disabled');
+                this.addCardTarget.classList.remove('disabled');
+
+            } else if (nbNodeSelected > 1) {
+
+                this.runTarget.classList.remove('disabled');
+                this.dropdownDeckTarget.classList.add('disabled');
+                this.addDeckTarget.classList.add('disabled');
+                this.renameDeckTarget.classList.add('disabled');
+                this.deleteDeckTarget.classList.add('disabled');
+                this.dropdownCardTarget.classList.add('disabled');
             }
-            if (btn === 'run') {
-                if (status === 'enable') this.runDeckTarget.classList.remove('disabled');
-                if (status === 'disable') this.runDeckTarget.classList.add('disabled');
-            }
-            if (btn === 'add') {
-                if (status === 'enable') this.addDeckTarget.classList.remove('disabled');
-                if (status === 'disable') this.addDeckTarget.classList.add('disabled');
-            }
-            if (btn === 'rename') {
-                if (status === 'enable') this.renameDeckTarget.classList.remove('disabled');
-                if (status === 'disable') this.renameDeckTarget.classList.add('disabled');
-            }
-            if (btn === 'delete') {
-                if (status === 'enable') this.deleteDeckTarget.classList.remove('disabled');
-                if (status === 'disable') this.deleteDeckTarget.classList.add('disabled');
-            }
-        }
-        if (menu === 'card') {
-            if (btn === 'all') {
-                if (status === 'enable') this.dropdownCardTarget.classList.remove('disabled');
-                if (status === 'disable') this.dropdownCardTarget.classList.add('disabled');
-            }
-            if (btn === 'add') {
-                if (status === 'enable') this.addCardTarget.classList.remove('disabled');
-                if (status === 'disable') this.addCardTarget.classList.add('disabled');
-            }
-            if (btn === 'list') {
-                if (status === 'enable') this.listCardTarget.classList.remove('disabled');
-                if (status === 'disable') this.listCardTarget.classList.add('disabled');
-            }
-            if (btn === 'edit') {
-                if (status === 'enable') this.editCardTarget.classList.remove('disabled');
-                if (status === 'disable') this.editCardTarget.classList.add('disabled');
-            }
+
         }
 
     }
 
-    /* Process wenderkey event */
-    wunderkey(event) {
-        const key = event.detail.key;
-        console.log('the_nav_controller.js => receive event wunderkey => ', key);
-        this.dropdownDeckTarget.dataset.idDeck = key;
-        this.runDeckTarget.href = '/deck/run/' + key;
+    run() {
+        console.log('Run');
+        console.log(this.deckIdsTarget);
+        console.log(this.runFormTarget);
+        this.runFormTarget.submit();
     }
-
-
 }

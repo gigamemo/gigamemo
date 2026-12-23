@@ -10,20 +10,28 @@ export default class extends Controller {
         this.modal = Modal.getOrCreateInstance(this.element);
 
         // Lesson the "nav:load:rename" event
-        this.renameHandler = this.loadRename.bind(this);
-        document.addEventListener('nav:load:rename', this.renameHandler);
+        this.renameDeckHandler = this.loadRenameDeck.bind(this);
+        document.addEventListener('nav:load:rename', this.renameDeckHandler);
 
         // Lesson the "nav:load:add" event
-        this.addHandler = this.loadAdd.bind(this);
-        document.addEventListener('nav:load:add', this.addHandler);
+        this.addDeckHandler = this.loadAddDeck.bind(this);
+        document.addEventListener('nav:load:add', this.addDeckHandler);
 
         // Lesson the "nav:load:delete" event
-        this.deleteHandler = this.loadDelete.bind(this);
-        document.addEventListener('nav:load:delete', this.deleteHandler);
+        this.deleteDeckHandler = this.loadDeleteDeck.bind(this);
+        document.addEventListener('nav:load:delete', this.deleteDeckHandler);
 
     }
 
-    loadAdd(event) {
+    disconnect() {
+
+        document.removeEventListener('nav:load:rename', this.renameDeckHandler);
+        document.removeEventListener('nav:load:add', this.addDeckHandler);
+        document.removeEventListener('nav:load:delete', this.deleteDeckHandler);
+
+    }
+
+    loadAddDeck(event) {
 
         const key = event.detail.key;
 
@@ -38,7 +46,7 @@ export default class extends Controller {
 
     }
 
-    loadRename(event) {
+    loadRenameDeck(event) {
 
         const key = event.detail.key;
 
@@ -53,7 +61,7 @@ export default class extends Controller {
 
     }
 
-    loadDelete(event) {
+    loadDeleteDeck(event) {
 
         const key = event.detail.key;
 
@@ -73,14 +81,14 @@ export default class extends Controller {
 
         console.log('close');
 
-        const renameSuccess = event.target.querySelector('#rename-success');
-        const deleteSuccess = event.target.querySelector('#delete-success');
-        const addSuccess = event.target.querySelector('#add-success');
+        const renameDeckSuccess = event.target.querySelector('#rename-deck-success');
+        const deleteDeckSuccess = event.target.querySelector('#delete-deck-success');
+        const addDeckSuccess = event.target.querySelector('#add-deck-success');
 
-        if (renameSuccess) {
+        if (renameDeckSuccess) {
 
-            const key = renameSuccess.dataset.key;
-            const name = renameSuccess.dataset.name;
+            const key = renameDeckSuccess.dataset.key;
+            const name = renameDeckSuccess.dataset.name;
 
             // Send from nav_controller to tree_controller => tree:rename 
             console.log('the_modal_controller.js send tree:rename key => ', key, ' name => ', name);
@@ -89,9 +97,9 @@ export default class extends Controller {
             this.modal.hide();
         }
 
-        if (deleteSuccess) {
+        if (deleteDeckSuccess) {
 
-            const key = deleteSuccess.dataset.key;
+            const key = deleteDeckSuccess.dataset.key;
 
             // Send from nav_controller to tree_controller => tree:delete 
             console.log('the_modal_controller.js send tree:delete key => ', key);
@@ -101,11 +109,11 @@ export default class extends Controller {
 
         }
 
-        if (addSuccess) {
+        if (addDeckSuccess) {
 
-            const key = addSuccess.dataset.key;
-            const parent = addSuccess.dataset.parent;
-            const name = addSuccess.dataset.name;
+            const key = addDeckSuccess.dataset.key;
+            const parent = addDeckSuccess.dataset.parent;
+            const name = addDeckSuccess.dataset.name;
 
             // Send from nav_controller to tree_controller => tree:add 
             console.log('the_modal_controller.js send tree:add key => ', key, ' parent => ', parent, ' name => ', name);

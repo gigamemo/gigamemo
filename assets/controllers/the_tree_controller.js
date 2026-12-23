@@ -3,7 +3,6 @@ import { Wunderbaum } from 'wunderbaum';
 
 /*
  * This is the tree controller which manage the tree !
-
  */
 export default class extends Controller {
 
@@ -38,8 +37,8 @@ export default class extends Controller {
                 checkbox: true,
                 source: data,
                 rowHeightPx: 40,
-                icon: (e) => {
-                    if (e.node.statusNodeType) {
+                icon: (event) => {
+                    if (event.node.statusNodeType) {
                         return null;
                     }
                     return "bi bi-folder";
@@ -48,40 +47,30 @@ export default class extends Controller {
                     console.log('the_tree_controller.js Init');
                     event.tree.setFocus();
                     this.tree.selectAll();
+                    const nbNodeInTree = event.tree.count();
+                    const nbNodeSelected = event.tree.getSelectedNodes().length;
+
+                    document.dispatchEvent(new CustomEvent('nav:update', { detail: { nbNodeInTree: nbNodeInTree, nbNodeSelected: nbNodeSelected } }));
+
                 },
                 activate: (event) => {
                     const node = event.node;
-                    // console.log('the_tree_controller.js  Node.key :', node.key);
-                    // console.log('the_tree_controller.js  Selected:', node.isSelected());
                     node.toggleSelected();
                 },
                 selectMode: "multi",
-                select: function (e) {
+                select: function (event) {
 
-                    if (e.flag == true) {
+                    const tabkey = [];
+                    event.tree.getSelectedNodes().forEach(node => tabkey.push(node.key));
 
-                        // Send to nav_controller => Set the deck menu sensitive
-                        console.log('the_tree_controller.js send dropdown event');
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'enable' } }));
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'enable' } }));
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'add', status: 'enable' } }));
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'list', status: 'enable' } }));
+                    console.log(tabkey);
+                    document.dispatchEvent(new CustomEvent('wundertabkey', { detail: { tabkey: JSON.stringify(tabkey) } }));
 
-                        // Send to nav_controller => Set the deck key
-                        console.log('the_tree_controller.js send wunderkey event');
-                        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: e.node.key } }));
+                    const nbNodeInTree = event.tree.count();
+                    const nbNodeSelected = event.tree.getSelectedNodes().length;
 
-                    } else {
+                    document.dispatchEvent(new CustomEvent('nav:update', { detail: { nbNodeInTree: nbNodeInTree, nbNodeSelected: nbNodeSelected } }));
 
-                        // Send to nav_controller => Set the deck menu insensitive
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'disable' } }));
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'disable' } }));
-                        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'add', status: 'disable' } }));
-
-                        console.log('the_tree_controller.js send wunderkey event');
-                        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: 0 } }));
-
-                    }
                 },
             });
 
@@ -90,6 +79,21 @@ export default class extends Controller {
         }
 
         this.manageMessage();
+
+    }
+
+    disconnect() {
+
+        document.removeEventListener('tree:delete', this.deleteHandler);
+        document.removeEventListener('tree:rename', this.renameHandler);
+        document.removeEventListener('tree:add', this.addHandler);
+
+        // Destroy Wunderbaum instance
+        if (this.tree) {
+            this.tree.destroy();
+            this.tree = null;
+        }
+
     }
 
     /* Process tree:delete event */
@@ -102,15 +106,9 @@ export default class extends Controller {
         if (node) {
             node.remove();
         }
-
-        // Send to nav_controller => Set the deck menu insensitive
-        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'delete', status: 'disable' } }));
-        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'deck', btn: 'rename', status: 'disable' } }));
-
-        console.log('the_tree_controller.js send wunderkey event');
-        document.dispatchEvent(new CustomEvent('wunderkey', { detail: { key: 0 } }));
-
         this.manageMessage();
+
+        document.dispatchEvent(new CustomEvent('nav:update', { detail: { nbNodeInTree: this.tree.count(), nbNodeSelected: this.tree.getSelectedNodes().length } }));
 
     }
 
@@ -128,6 +126,7 @@ export default class extends Controller {
             node.setTitle(name);
         }
 
+        document.dispatchEvent(new CustomEvent('nav:update', { detail: { nbNodeInTree: this.tree.count(), nbNodeSelected: this.tree.getSelectedNodes().length } }));
 
     }
 
@@ -161,12 +160,7 @@ export default class extends Controller {
 
         this.manageMessage();
 
-        // Send to nav_controller => Set the card menu sensitive
-        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'all', status: 'enable' } }));
-
-        // Send to nav_controller => Set the card edit menu sensitive
-        document.dispatchEvent(new CustomEvent('dropdown', { detail: { menu: 'card', btn: 'edit', status: 'enable' } }));
-
+        document.dispatchEvent(new CustomEvent('nav:update', { detail: { nbNodeInTree: this.tree.count(), nbNodeSelected: this.tree.getSelectedNodes().length } }));
 
     }
 

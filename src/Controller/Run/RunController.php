@@ -3,11 +3,9 @@
 namespace App\Controller\Run;
 
 use App\Entity\Card;
-use App\Entity\Deck;
 use App\Form\RunType;
 use App\Model\ButtonAction;
 use App\Repository\CardRepository;
-use App\Repository\DeckRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -15,7 +13,7 @@ use Symfony\Component\Form\SubmitButton;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+
 
 #[Route('/deck/')]
 final class RunController extends AbstractController
@@ -25,29 +23,42 @@ final class RunController extends AbstractController
     private const MIN_EASY_FACTOR     = 1.3;
     private const MAX_EASY_FACTOR     = 2.8;
 
-    #[Route('run/{id<\d+>}', name: 'app_run_index', methods: ['GET', 'POST'])]
-    public function index(
-        int $id,
+    // Start the session
+    #[Route('run/start', name: 'app_start_run_index', methods: ['POST'])]
+    public function startRun(
+        Request $request,
+    ): Response {
+
+        $deckIds = $request->request->all('deck_ids');
+
+        $session = $request->getSession();
+        $session->set('run_deck_ids', $deckIds);
+
+        return $this->redirectToRoute('app_run_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+
+    // Run on the session
+    #[Route('run', name: 'app_run_index', methods: ['GET', 'POST'])]
+    public function run(
         Request $request,
         CardRepository $cardRepository,
-        DeckRepository $deckRepository,
         EntityManagerInterface $entityManager
     ): Response {
 
-        // /deck/ron/0 => $id = 0 => $deck = null => sercah on all decks.
-        $deck = $deckRepository->find($id);
+        $deckIds = $request->getSession()->get('run_deck_ids', []);
 
         // Try to find a card
-        $card = $cardRepository->searchNextCardInDecks($deck);
+        $card = $cardRepository->searchNextCardInDecks($deckIds);
 
         // If there is no more card
         if ($card === null) {
 
             // Resetting cards currently in learning (i.e., interval = 0).
-            $cardRepository->resetLearningCardInDecks($deck);
+            $cardRepository->resetLearningCardInDecks($deckIds);
 
             // Continuing with cards currently in learning.
-            $card = $cardRepository->searchNextCardInDecks($deck);
+            $card = $cardRepository->searchNextCardInDecks($deckIds);
         }
 
         // Exiting if no cards remain.
@@ -88,7 +99,7 @@ final class RunController extends AbstractController
 
                     $entityManager->flush();
 
-                    return $this->redirectToRoute('app_run_index',  ['id' => (($deck !== null) ? $deck->getId() : 0)]);
+                    return $this->redirectToRoute('app_run_index', [], Response::HTTP_SEE_OTHER);
                 }
             }
 

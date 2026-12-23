@@ -1,41 +1,44 @@
-<nav data-controller="the-nav" class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+<nav data-controller="the-nav" class="navbar navbar-expand-sm bg-body-tertiary" data-bs-theme="dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/">Home</a>
+        <a class="navbar-brand" href="/">SELECT</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav">
+                <li class="nav-item">
+                    <form
+                        method="post"
+                        action="{{ path('app_start_run_index') }}"
+                        data-the-nav-target="runForm"
+                    >
+                        <div data-the-nav-target="deckIds"></div>
+
+                        <button type="button" data-the-nav-target="run" data-action="click->the-nav#run"class="nav-link disabled">
+                            Run selected
+                        </button>
+                    </form>
+                </li>
 
                 <!-- menu Deck -->
                 <li class="nav-item dropdown">
                     <a
-                        class="nav-link dropdown-toggle"
+                        class="nav-link dropdown-toggle disabled"
                         {# Top Deck dropdown menu #}
                         data-the-nav-target="dropdownDeck"
                         data-id-deck='0'
                         role="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
-                    >
-                        Deck
-                    </a>
+                    >Deck</a>
                     <ul class="dropdown-menu">
-                        <li>
-                            <a
-                                class="dropdown-item"
-                                {# Run dropdown menu item #}
-                                data-the-nav-target="runDeck"
-                                href="{{ path('app_run_index', { id: 0 }) }}"
-                            >Run</a>
-                        </li>
                         <li>
                             <button
                                 type="button"
                                 class="dropdown-item"
                                 {# Add dropdown menu item #}
                                 data-the-nav-target="addDeck"
-                                data-action="click->the-nav#clickButtonAdd"
+                                data-action="click->the-nav#clickDeckAdd"
                             >Add</button>
                         </li>
                         <li>
@@ -44,10 +47,8 @@
                                 class="dropdown-item disabled"
                                 {# Rename dropdown menu item #}
                                 data-the-nav-target="renameDeck"
-                                data-action="click->the-nav#clickButtonRename"
-                            >
-                                Rename
-                            </button>
+                                data-action="click->the-nav#clickDeckRename"
+                            >Rename</button>
                         </li>
                         <li>
                             <button
@@ -55,10 +56,8 @@
                                 class="dropdown-item text-danger disabled"
                                 {# Delete dropdown menu item #}
                                 data-the-nav-target="deleteDeck"
-                                data-action="click->the-nav#clickButtonDelete"
-                            >
-                                Delete
-                            </button>
+                                data-action="click->the-nav#clickDeckDelete"
+                            >Delete</button>
                         </li>
                         <li>
                             <a
@@ -75,7 +74,7 @@
                 <!-- menu Card -->
                 <li class="nav-item dropdown">
                     <a
-                        class="nav-link dropdown-toggle"
+                        class="nav-link dropdown-toggle disabled"
                         {# Top Card dropdown menu #}
                         data-the-nav-target="dropdownCard"
                         data-id-card='0'
@@ -83,9 +82,7 @@
                         role="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
-                    >
-                        Card
-                    </a>
+                    >Card</a>
                     <ul class="dropdown-menu">
                         <li>
                             <a
