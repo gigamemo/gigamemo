@@ -40,8 +40,8 @@ export default class extends Controller {
         const input = this.deckIdsTarget.querySelector('input');
         const key = input !== null ? input.value : 0;
 
-        console.log('the_nav_controller.js send nav:load:add => key ', key);
-        document.dispatchEvent(new CustomEvent('nav:load:add', { detail: { key: key } }));
+        console.log('the_nav_controller.js send show:modal:add:deck => key ', key);
+        document.dispatchEvent(new CustomEvent('show:modal:add:deck', { detail: { key: key } }));
 
     }
 
@@ -50,8 +50,8 @@ export default class extends Controller {
         const input = this.deckIdsTarget.querySelector('input');
         const key = input !== null ? input.value : 0;
 
-        console.log('the_nav_controller.js send nav:load:rename => key ', key);
-        document.dispatchEvent(new CustomEvent('nav:load:rename', { detail: { key: key } }));
+        console.log('the_nav_controller.js send show:modal:rename:deck => key ', key);
+        document.dispatchEvent(new CustomEvent('show:modal:rename:deck', { detail: { key: key } }));
 
     }
 
@@ -60,8 +60,8 @@ export default class extends Controller {
         const input = this.deckIdsTarget.querySelector('input');
         const key = input !== null ? input.value : 0;
 
-        console.log('the_nav_controller.js send nav:load:delete => key ', key);
-        document.dispatchEvent(new CustomEvent('nav:load:delete', { detail: { key: key } }));
+        console.log('the_nav_controller.js send show:modal:delete:deck => key ', key);
+        document.dispatchEvent(new CustomEvent('show:modal:delete:deck', { detail: { key: key } }));
 
     }
 
@@ -71,7 +71,6 @@ export default class extends Controller {
 
         const tabkey = event.detail.tabkey;
         console.log('the_nav_controller.js => receive event wundertabkey => ', tabkey);
-        console.log(typeof tabkey);
 
         const tabList = JSON.parse(tabkey);
 
@@ -87,6 +86,11 @@ export default class extends Controller {
             this.deckIdsTarget.appendChild(input);
         });
 
+        // Also update Card menu url with only one deck id.
+        if (tabList[0] !== undefined) this.addCardTarget.href = '/card/add/' + tabList[0];
+
+        if (tabList[0] !== undefined) this.listCardTarget.href = '/card/list/' + tabList[0];
+
     }
 
 
@@ -96,8 +100,7 @@ export default class extends Controller {
         const nbNodeInTree = event.detail.nbNodeInTree;
         const nbNodeSelected = event.detail.nbNodeSelected;
 
-        console.log('nbNodeInTree => ', nbNodeInTree);
-        console.log('nbNodeSelected => ', nbNodeSelected);
+        console.log('the_nav_controller.js => receive event nav:update => nbNodeInTree = ' + nbNodeInTree + ' nbNodeSelected =' + nbNodeSelected);
 
         // If no node exist only Deck/Add is avalaible
         if (nbNodeInTree === 0) {
@@ -128,6 +131,7 @@ export default class extends Controller {
                 this.deleteDeckTarget.classList.remove('disabled');
                 this.dropdownCardTarget.classList.remove('disabled');
                 this.addCardTarget.classList.remove('disabled');
+                this.listCardTarget.classList.remove('disabled');
 
             } else if (nbNodeSelected > 1) {
 

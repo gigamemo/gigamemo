@@ -18,9 +18,12 @@ class CardType extends AbstractType
             ->add('question')
             ->add('answer')
             ->add('answerTemplate')
-            ->add('deck', EntityType::class, [
+            ->add('deck', EntityType::class, options: [
                 'class' => Deck::class,
-                'choice_label' => 'name'
+                'choice_label' => 'name',
+                'attr' => [
+                    'disabled' => true,
+                ]
             ])
         ;
     }

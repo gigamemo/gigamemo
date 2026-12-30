@@ -3,6 +3,7 @@
 namespace App\Controller\Card;
 
 use App\Entity\Card;
+use App\Entity\Deck;
 use App\Form\CardType;
 use App\Repository\CardRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -14,22 +15,29 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/card')]
 final class CardController extends AbstractController
 {
-    #[Route('/list', name: 'app_card_list', methods: ['GET'])]
-    public function index(CardRepository $cardRepository): Response
+    #[Route('/list/{id<\d+>}', name: 'app_card_list', methods: ['GET'])]
+    public function index(Deck $deck, CardRepository $cardRepository): Response
     {
         return $this->render('card/list.html.twig', [
-            'cards' => $cardRepository->findAll(),
+            'cards' => $cardRepository->findBy(
+                [
+                    'deck' => $deck
+                ]
+            ),
         ]);
     }
 
-    #[Route('/add', name: 'app_card_add', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/add/{id<\d+>}', name: 'app_card_add', methods: ['GET', 'POST'])]
+    public function new(Deck $deck, Request $request, EntityManagerInterface $entityManager): Response
     {
         $card = new Card();
+        $card->setDeck($deck);
+
         $form = $this->createForm(CardType::class, $card);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $card->setDeck($deck); // Because the select is disabled
             $entityManager->persist($card);
             $entityManager->flush();
 

@@ -42,6 +42,9 @@ class Card
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column]
+    private ?\DateTimeImmutable $updatedAt = null;
+
+    #[ORM\Column]
     private ?\DateTimeImmutable $lastCycleDate = null;
 
     #[ORM\Column]
@@ -74,9 +77,6 @@ class Card
     #[ORM\ManyToOne(inversedBy: 'cards')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Deck $deck = null;
-
-    #[ORM\Column]
-    private ?\DateTimeImmutable $updatedAt = null;
 
     public function getId(): ?int
     {

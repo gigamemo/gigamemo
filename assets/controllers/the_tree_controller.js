@@ -6,6 +6,9 @@ import { Wunderbaum } from 'wunderbaum';
  */
 export default class extends Controller {
 
+    // deckIds from the php session
+    static values = { deckIds: Array }
+
     async connect() {
 
         // Lesson the "tree:delete" event and trigger treeDelete
@@ -19,6 +22,8 @@ export default class extends Controller {
         // Lesson the "tree:add" event and trigger treeAdd
         this.addHandler = this.treeAdd.bind(this);
         document.addEventListener('tree:add', this.addHandler);
+
+        console.log(this.deckIdsValue);
 
         try {
 
@@ -46,7 +51,15 @@ export default class extends Controller {
                 init: (event) => {
                     console.log('the_tree_controller.js Init');
                     event.tree.setFocus();
-                    this.tree.selectAll();
+
+                    // Check the box from the php session
+                    this.deckIdsValue.forEach(deckId => {
+                        const node = this.tree.findKey(deckId);
+                        node?.setSelected(true);
+                        // Expand the parent
+                        node?.makeVisible({ scrollIntoView: false });
+                    });
+
                     const nbNodeInTree = event.tree.count();
                     const nbNodeSelected = event.tree.getSelectedNodes().length;
 
@@ -55,6 +68,7 @@ export default class extends Controller {
                 },
                 activate: (event) => {
                     const node = event.node;
+                    console.log('the_tree_controller.js activate ', node);
                     node.toggleSelected();
                 },
                 selectMode: "multi",
@@ -63,7 +77,7 @@ export default class extends Controller {
                     const tabkey = [];
                     event.tree.getSelectedNodes().forEach(node => tabkey.push(node.key));
 
-                    console.log(tabkey);
+                    console.log('the_tree_controller.js select ', tabkey);
                     document.dispatchEvent(new CustomEvent('wundertabkey', { detail: { tabkey: JSON.stringify(tabkey) } }));
 
                     const nbNodeInTree = event.tree.count();
@@ -170,8 +184,8 @@ export default class extends Controller {
             document.querySelector('#the-tree').style.display = 'none';
             document.querySelector('#the-message').style.display = 'block';
         } else {
-            document.querySelector('#the-message').style.display = 'none';
             document.querySelector('#the-tree').style.display = 'block';
+            document.querySelector('#the-message').style.display = 'none';
         }
 
     }

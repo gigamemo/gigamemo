@@ -6,7 +6,7 @@
 
     <div class="container mt-4">
 
-        <div id='the-tree' class='wunderbaum dark' data-controller="the-tree"></div>
+        <div id='the-tree' class='wunderbaum dark' {{ stimulus_controller('the-tree', { deckIds: deckIds }) }}></div>
 
         <div id="the-message">Use the deck menu to add a deck.</div>
 

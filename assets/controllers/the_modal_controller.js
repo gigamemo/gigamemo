@@ -9,75 +9,75 @@ export default class extends Controller {
 
         this.modal = Modal.getOrCreateInstance(this.element);
 
-        // Lesson the "nav:load:rename" event
-        this.renameDeckHandler = this.loadRenameDeck.bind(this);
-        document.addEventListener('nav:load:rename', this.renameDeckHandler);
+        // Lesson the "show:modal:rename:deck" event
+        this.renameDeckHandler = this.showModalRenameDeck.bind(this);
+        document.addEventListener('show:modal:rename:deck', this.renameDeckHandler);
 
-        // Lesson the "nav:load:add" event
-        this.addDeckHandler = this.loadAddDeck.bind(this);
-        document.addEventListener('nav:load:add', this.addDeckHandler);
+        // Lesson the "show:modal:add:deck" event
+        this.addDeckHandler = this.showModalAddDeck.bind(this);
+        document.addEventListener('show:modal:add:deck', this.addDeckHandler);
 
-        // Lesson the "nav:load:delete" event
-        this.deleteDeckHandler = this.loadDeleteDeck.bind(this);
-        document.addEventListener('nav:load:delete', this.deleteDeckHandler);
+        // Lesson the "show:modal:delete:deck" event
+        this.deleteDeckHandler = this.showModalDeleteDeck.bind(this);
+        document.addEventListener('show:modal:delete:deck', this.deleteDeckHandler);
 
     }
 
     disconnect() {
 
-        document.removeEventListener('nav:load:rename', this.renameDeckHandler);
-        document.removeEventListener('nav:load:add', this.addDeckHandler);
-        document.removeEventListener('nav:load:delete', this.deleteDeckHandler);
+        document.removeEventListener('show:modal:rename:deck', this.renameDeckHandler);
+        document.removeEventListener('show:modal:add:deck', this.addDeckHandler);
+        document.removeEventListener('show:modal:delete:deck', this.deleteDeckHandler);
 
     }
 
-    loadAddDeck(event) {
+    showModalAddDeck(event) {
 
         const key = event.detail.key;
 
-        console.log('the_modal_controller.js receive nav:load:add key => ', key);
+        console.log('the_modal_controller.js receive show:modal:add:deck key => ', key);
 
         document.querySelector('h5#theModalLabel').textContent = 'Add a Deck';
 
         this.turboTarget.src = '/deck/' + key + '/add';
-        console.log(this.turboTarget.src);
+        console.log('the_modal_controller.js showModalRenameDeck => ', this.turboTarget.src);
 
         this.modal.show();
 
     }
 
-    loadRenameDeck(event) {
+    showModalRenameDeck(event) {
 
         const key = event.detail.key;
 
-        console.log('the_modal_controller.js receive nav:load:rename key => ', key);
+        console.log('the_modal_controller.js receive show:modal:rename:deck key => ', key);
 
         document.querySelector('h5#theModalLabel').textContent = 'Rename a Deck';
 
         this.turboTarget.src = '/deck/' + key + '/rename';
-        console.log('the_modal_controller.js load => ', this.turboTarget.src);
+        console.log('the_modal_controller.js showModalRenameDeck => ', this.turboTarget.src);
 
         this.modal.show();
 
     }
 
-    loadDeleteDeck(event) {
+    showModalDeleteDeck(event) {
 
         const key = event.detail.key;
 
-        console.log('the_modal_controller.js receive nav:load:delete key => ', key);
+        console.log('the_modal_controller.js receive show:modal:delete:deck key => ', key);
 
         document.querySelector('h5#theModalLabel').textContent = 'Delete a Deck';
 
         this.turboTarget.src = '/deck/' + key + '/delete';
-        console.log('the_modal_controller.js load => ', this.turboTarget.src);
+        console.log('the_modal_controller.js showModalDeleteDeck => ', this.turboTarget.src);
 
         this.modal.show();
 
     }
 
     // On turbo-frame:load
-    close(event) {
+    modalHide(event) {
 
         console.log('close');
 
